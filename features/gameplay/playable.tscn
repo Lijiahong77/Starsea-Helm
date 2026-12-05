@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/whitebox_view.tscn" id="1"]
+[ext_resource type="Script" path="res://features/gameplay/playable.gd" id="2"]
+
+[node name="PlayableIntegration" instance=ExtResource("1")]
+script = ExtResource("2")
