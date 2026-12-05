@@ -1,0 +1,8 @@
+{
+  "_doc": "候选试玩参数，非定案。duration/cooldown 单位秒；strength 为方向混合权重；speed_multiplier 为受击期间速度倍率。",
+  "interceptor": {"duration": 1.2, "cooldown": 2.5, "strength": 0.8, "speed_multiplier": 1.05},
+  "bomber": {"duration": 2.0, "cooldown": 3.0, "strength": 0.9, "speed_multiplier": 1.5},
+  "armored": {"duration": 1.2, "cooldown": 3.0, "strength": 0.0, "speed_multiplier": 0.85, "posture_degrees": 6.0},
+  "jammer": {"duration": 1.8, "cooldown": 3.0, "strength": 0.9, "speed_multiplier": 1.25},
+  "drone_carrier": {"duration": 2.5, "cooldown": 4.0, "strength": 0.35, "speed_multiplier": 0.9}
+}

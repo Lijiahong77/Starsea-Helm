@@ -1,0 +1,29 @@
+{
+  "_doc": "重甲与反甲玩法、行为和所有数值均为临时试玩配置，不是定案。",
+  "first_wave": 5,
+  "count_per_wave": 1,
+  "spawn_distance": 140.0,
+  "enemy_speed": 8.0,
+  "enemy_attack_range": 130.0,
+  "enemy_attack_interval": 1.0,
+  "enemy_fire_cone_degrees": 35.0,
+  "enemy_hold_distance_fraction": 0.8,
+  "enemy_hp": 160.0,
+  "enemy_shield_hp": 60.0,
+  "enemy_hit_radius": 7.0,
+  "enemy_damage_multiplier": 0.4,
+  "anti_armor_damage_multiplier": 0.85,
+  "anti_armor": {
+    "_doc": "独立反甲炮试玩，不是重炮或长枪；清空3波后解锁。",
+    "display_name": "反甲炮（试验）",
+    "slot": "sub",
+    "unlock_at_crisis": 3,
+    "hp": 90,
+    "auto_fire_interval": 3.5,
+    "manual_fire_interval": 2.0,
+    "projectile_speed": 300,
+    "projectile_damage": 36,
+    "range": 140,
+    "projectile_max_lifetime": 3.0
+  }
+}

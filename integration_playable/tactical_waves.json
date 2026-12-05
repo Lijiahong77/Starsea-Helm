@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "avoid_immediate_repeat": true,
+  "sequence": {},
+  "phases": [
+    {"min_wave": 8, "max_wave": 1000000, "pool": [
+      {"id": "side_bomber", "weight": 1},
+      {"id": "high_interceptor", "weight": 1},
+      {"id": "side_jammer", "weight": 1, "min_wave": 10, "min_cleared": 7},
+      {"id": "front_armor", "weight": 1, "min_wave": 12},
+      {"id": "crossfire", "weight": 1, "min_wave": 9},
+      {"id": "high_cover", "weight": 1, "min_wave": 12},
+      {"id": "support_screen", "weight": 1, "min_wave": 15}
+    ]}
+  ],
+  "fallback": "legacy",
+  "recipes": {
+    "side_bomber": {"name": "侧舷轰炸（试验）", "groups": [{"kind": "bomber", "count": 1, "direction": "port", "target": "starboard", "target_policy": "sustained"}]},
+    "high_interceptor": {"name": "高位拦截（试验）", "groups": [{"kind": "interceptor", "count": 1, "direction": "dorsal", "target": "dorsal", "target_policy": "sustained"}]},
+    "side_jammer": {"name": "侧舷干扰（试验）", "groups": [{"kind": "jammer", "count": 1, "direction": "starboard", "target": "port", "target_policy": "sustained"}]},
+    "front_armor": {"name": "正面重甲（试验）", "groups": [{"kind": "armored", "count": 1, "direction": "front", "target": "main"}]},
+    "crossfire": {"name": "双侧夹击（试验）", "groups": [
+      {"kind": "interceptor", "count": 2, "direction": "port", "target": "starboard", "target_policy": "sustained"},
+      {"kind": "bomber", "count": 1, "direction": "starboard", "target": "port", "target_policy": "sustained"}
+    ]},
+    "high_cover": {"name": "高位掩护（试验）", "groups": [
+      {"kind": "armored", "count": 1, "direction": "front", "target": "main"},
+      {"kind": "interceptor", "count": 2, "direction": "dorsal", "target": "dorsal", "target_policy": "sustained"}
+    ]},
+    "support_screen": {"name": "支援掩护（试验）", "groups": [
+      {"kind": "drone_carrier", "count": 1, "direction": "port", "target": "main"},
+      {"kind": "jammer", "count": 1, "direction": "starboard", "target": "dorsal", "target_policy": "sustained"}
+    ]}
+  }
+}

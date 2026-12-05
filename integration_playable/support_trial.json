@@ -1,0 +1,17 @@
+{
+  "jammer_first_wave": 6,
+  "carrier_first_wave": 7,
+  "support_count_per_wave": 1,
+  "jammer_speed": 7.0,
+  "jammer_sway_frequency": 0.5,
+  "carrier_speed": 4.0,
+  "orbit_radius": 72.0,
+  "jammer_interval": 4.0,
+  "jammer_duration": 4.0,
+  "jammed_auto_timer_multiplier": 0.5,
+  "jammer_projectile_speed": 42.0,
+  "jammer_projectile_radius": 2.5,
+  "carrier_launch_interval": 5.0,
+  "carrier_drone_limit": 4,
+  "drone_scale": 0.45
+}
