@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://bc66flxq4yc72"]
+
+[ext_resource type="PackedScene" uid="uid://c6gadqstuod0r" path="res://assets/structure_whitebox.glb" id="1_ship"]
+[ext_resource type="Script" uid="uid://cr4wityfm1vti" path="res://scripts/whitebox/whitebox_view.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://bv6lpupwa7a8s" path="res://scripts/whitebox/trial_contact.gd" id="3_contact"]
+[ext_resource type="PackedScene" uid="uid://cunt2laih74su" path="res://assets/interceptor_ventral/interceptor_test.glb" id="4_interceptor"]
+[ext_resource type="Script" uid="uid://dpykt61yqp2vi" path="res://scripts/enemies/trial_interceptor_flight.gd" id="5_flight"]
+
+[sub_resource type="StandardMaterial3D" id="ContactMaterial"]
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="ContactMesh"]
+material = SubResource("ContactMaterial")
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.015, 0.025, 0.055, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.85, 1, 1)
+ambient_light_energy = 0.8
+
+[node name="StructureWhiteboxView" type="Node3D" unique_id=1572696615]
+script = ExtResource("2_script")
+
+[node name="Ship" parent="." unique_id=683883084 instance=ExtResource("1_ship")]
+
+[node name="PlayerCamera" type="Camera3D" parent="." unique_id=1338370122]
+current = true
+fov = 70.0
+near = 0.08
+far = 1500.0
+
+[node name="LiveFeeds" type="Node" parent="." unique_id=1748294897]
+
+[node name="FeedPort" type="SubViewport" parent="LiveFeeds" unique_id=474140627]
+size = Vector2i(320, 240)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="LiveFeeds/FeedPort" unique_id=575096393]
+transform = Transform3D(0.20791166, -0.15453841, 0.9658627, 0, 0.9874406, 0.15799089, -0.9781476, -0.032848146, 0.2053004, -6, 6, 8.5)
+current = true
+fov = 90.0
+
+[node name="FeedRear" type="SubViewport" parent="LiveFeeds" unique_id=2130018652]
+size = Vector2i(320, 240)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="LiveFeeds/FeedRear" unique_id=646092045]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, 21)
+current = true
+fov = 90.0
+
+[node name="FeedDorsal" type="SubViewport" parent="LiveFeeds" unique_id=309880339]
+size = Vector2i(320, 240)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="LiveFeeds/FeedDorsal" unique_id=1382450000]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0, 10, 22)
+current = true
+fov = 90.0
+
+[node name="FeedStarboard" type="SubViewport" parent="LiveFeeds" unique_id=1123301962]
+size = Vector2i(320, 240)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="LiveFeeds/FeedStarboard" unique_id=237341726]
+transform = Transform3D(0.20791166, 0.15453841, -0.9658627, 0, 0.9874406, 0.15799089, 0.9781476, -0.032848146, 0.2053004, 6, 6, 8.5)
+current = true
+fov = 90.0
+
+[node name="TrialProjectiles" type="Node3D" parent="." unique_id=1190223196]
+
+[node name="TrialContacts" type="Node3D" parent="." unique_id=1980558221]
+visible = false
+
+[node name="PortTarget" type="MeshInstance3D" parent="TrialContacts" unique_id=51849617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1, 2)
+mesh = SubResource("ContactMesh")
+script = ExtResource("3_contact")
+
+[node name="ForeTarget" type="MeshInstance3D" parent="TrialContacts" unique_id=713646379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.315859, 2.6, -40)
+mesh = SubResource("ContactMesh")
+script = ExtResource("3_contact")
+
+[node name="DorsalTarget" type="MeshInstance3D" parent="TrialContacts" unique_id=2072766580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 11, -18)
+mesh = SubResource("ContactMesh")
+script = ExtResource("3_contact")
+
+[node name="StarboardTarget" type="MeshInstance3D" parent="TrialContacts" unique_id=814092237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1, 2)
+mesh = SubResource("ContactMesh")
+script = ExtResource("3_contact")
+
+[node name="RearTarget" type="MeshInstance3D" parent="TrialContacts" unique_id=2026134999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 38)
+mesh = SubResource("ContactMesh")
+script = ExtResource("3_contact")
+
+[node name="Interceptors" type="Node3D" parent="." unique_id=1516417093]
+
+[node name="FrontInterceptor" type="Node3D" parent="Interceptors" unique_id=193661160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -78)
+script = ExtResource("5_flight")
+
+[node name="Interceptor" parent="Interceptors/FrontInterceptor" unique_id=1616909127 instance=ExtResource("4_interceptor")]
+
+[node name="PortInterceptor" type="Node3D" parent="Interceptors" unique_id=386043755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 5, 0)
+script = ExtResource("5_flight")
+
+[node name="Interceptor" parent="Interceptors/PortInterceptor" unique_id=117964341 instance=ExtResource("4_interceptor")]
+
+[node name="UpperInterceptor" type="Node3D" parent="Interceptors" unique_id=748379207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38, -70)
+script = ExtResource("5_flight")
+
+[node name="Interceptor" parent="Interceptors/UpperInterceptor" unique_id=1642683410 instance=ExtResource("4_interceptor")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1275879015]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1097636601]
+transform = Transform3D(0.8480481, 0.3938068, -0.35458517, 0, 0.66913056, 0.74314487, 0.52991927, -0.63022256, 0.5674549, 0, 0, 0)
+light_energy = 1.1
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1653048620]
+
+[node name="Instructions" type="Label" parent="Overlay" unique_id=1921206030]
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 1200.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+
+[node name="Crosshair" type="Label" parent="Overlay" unique_id=1942513604]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -20.0
+offset_right = 12.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "+"
+horizontal_alignment = 1

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Starsea Helm - Structure Whitebox Trial"
-run/main_scene="res://integration_playable/playable.tscn"
+run/main_scene="res://features/gameplay/playable.tscn"
 config/features=PackedStringArray("4.7")
 
 [display]
