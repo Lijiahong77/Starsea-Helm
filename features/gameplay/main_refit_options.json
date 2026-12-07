@@ -1,0 +1,5 @@
+{
+  "standard": {"display_name": "标准主炮", "unlock_at": 0},
+  "starburst": {"display_name": "裂星炮", "unlock_at": 5},
+  "beam": {"display_name": "聚束主炮", "unlock_at": 10}
+}

@@ -2,7 +2,7 @@ extends Node3D
 ## Presentation adapter only. Caller owns aiming, firing policy, loadout and timing.
 ## One instance per original Base; call sync_joints() after the gameplay aim changes.
 const IDS := ["point_defense", "rapid", "heavy", "spread", "anti_air", "anti_armor", "area", "lance"]
-const ASSET_DIR := "res://features/turrets/assets/turrets/"
+const SKIN = preload("res://features/turrets/v01_rig.gd")
 
 var model_id := ""
 var original_base: Node3D
@@ -38,41 +38,22 @@ func bind_slot(ship: Node, sector: String, slot: int) -> bool:
 func install(id: String) -> bool:
 	if original_base == null or not id in IDS:
 		return false
-	# Load before removing old art: failure leaves previous presentation intact.
-	var document := GLTFDocument.new()
-	var state := GLTFState.new()
-	if document.append_from_file(ASSET_DIR + id + ".glb", state) != OK:
-		return false
-	var candidate := document.generate_scene(state) as Node3D
-	if candidate == null:
-		return false
-	var new_yaw := candidate.find_child(id + "_Yaw", true, false) as Node3D
-	var new_pitch := candidate.find_child(id + "_Pitch", true, false) as Node3D
-	var names: Array = [id + "_Muzzle"]
-	if id in ["rapid", "spread"]:
-		names = [id + "_Muzzle1", id + "_Muzzle2", id + "_Muzzle3"]
-	elif id == "anti_air":
-		names = [id + "_Muzzle_L", id + "_Muzzle_R"]
-	var new_muzzles: Array[Node3D] = []
-	for marker_name in names:
-		var marker := candidate.find_child(marker_name, true, false) as Node3D
-		if marker == null:
-			candidate.free()
-			return false
-		new_muzzles.append(marker)
-	if new_yaw == null or new_pitch == null:
-		candidate.free()
-		return false
+	# Build off-tree: an incomplete import can never replace the current gun.
+	var next := SKIN.build(id)
+	if next.is_empty(): return false
 	if model != null:
 		remove_child(model)
 		model.queue_free()
 	else:
 		_hide_original_meshes(original_base)
-	model = candidate
+	model = next.model
+	# The imported shoe starts at its sole. Seat it on the old base underside.
+	if original_base is MeshInstance3D:
+		model.position.y += (original_base as MeshInstance3D).get_aabb().position.y
 	model_id = id
-	yaw_joint = new_yaw
-	pitch_joint = new_pitch
-	muzzles = new_muzzles
+	yaw_joint = next.yaw
+	pitch_joint = next.pitch
+	muzzles = next.muzzles
 	add_child(model)
 	sync_joints()
 	return true
@@ -81,8 +62,10 @@ func _hide_original_meshes(node: Node) -> void:
 	if node == self:
 		return
 	if node is MeshInstance3D:
-		_hidden.append({"node": node, "visible": node.visible})
-		node.visible = false
+		# A ship Base is itself a mesh and also owns this adapter. Hiding the
+		# node would hide the skin as well. Mask only the old draw instance.
+		_hidden.append({"node": node, "layers": node.layers})
+		node.layers = 0
 	for child in node.get_children():
 		_hide_original_meshes(child)
 
@@ -100,7 +83,7 @@ func uninstall() -> void:
 	muzzles.clear()
 	for entry in _hidden:
 		if is_instance_valid(entry.node):
-			entry.node.visible = entry.visible
+			entry.node.layers = entry.layers
 	_hidden.clear()
 
 func _exit_tree() -> void:

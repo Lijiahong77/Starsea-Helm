@@ -8,11 +8,45 @@ var shield_visual: MeshInstance3D
 var shield_material: StandardMaterial3D
 var shield_tween: Tween
 
+## Seconds holding aim between short lateral moves. Getting hit may start one earlier.
+@export var station_pause := 5.5
+@export var traverse_seconds := 1.25
+var _pause_left: float
+var _traverse_left := 0.0
+var _traverse_side := 1.0
+
 func _ready() -> void:
 	super._ready()
+	_pause_left = station_pause
 	shield_hp = maxf(0.0, shield_max)
 	if shield_hp > 0.0:
 		_create_shield_visual()
+
+func _move_on_station(target: Vector3, move_speed: float, delta: float) -> void:
+	super._move_on_station(target, move_speed, delta)
+	var radial := global_position - target
+	var radius := radial.length()
+	if radius < 0.001:
+		return
+	if _traverse_left <= 0.0:
+		if radius > attack_range * hold_distance_fraction + 0.01 and not hit_reaction.active:
+			return
+		_pause_left -= delta
+		if _pause_left > 0.0 and not hit_reaction.active:
+			return
+		_traverse_left = traverse_seconds
+		_traverse_side *= -1.0
+	# Follow a short arc at the same range; the nose stays on target while the body moves.
+	var normal := radial / radius
+	var tangent := Vector3.UP.cross(normal)
+	if tangent.length_squared() < 0.001:
+		tangent = Vector3.RIGHT.cross(normal)
+	var axis := normal.cross(tangent).normalized()
+	var step := minf(delta, _traverse_left)
+	global_position = target + radial.rotated(axis, _traverse_side * move_speed * step / radius)
+	_traverse_left -= step
+	if _traverse_left <= 0.0:
+		_pause_left = station_pause
 
 func _create_shield_visual() -> void:
 	shield_visual = MeshInstance3D.new()

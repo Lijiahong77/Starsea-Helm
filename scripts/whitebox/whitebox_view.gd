@@ -276,7 +276,11 @@ func _apply_enemy_damage(key: String, amount: float) -> void:
 	_turret_health[key] = maxf(0.0, float(_turret_health[key]) - amount)
 	_update_battle_status()
 	if float(_turret_health[key]) <= 0.0:
-		_hit_notice.text = "炮台失守：%s" % key
+		var turret_name := "主炮"
+		if key != "main":
+			var parts := key.split("_")
+			turret_name = "%s %d 号" % [SECTOR_NAMES[parts[0]], int(parts[1]) + 1]
+		_hit_notice.text = "%s 已失守，停止射击" % turret_name
 		_notice_time = 1.5
 		var current := "main" if _view_index == 0 else "%s_%d" % [_sector, _slot]
 		if current == key:
@@ -503,6 +507,8 @@ func _update_instructions() -> void:
 		state = "主炮已失守，切换到其他炮位"
 	if _view_index > 0 and _view_index < 7 and not _sector.is_empty():
 		var mode := "接管中：鼠标瞄准，左键射击，右键退出" if _main_control else "右键接管；Q 上一门 / E 下一门"
+		if _battle_state == "active" and float(_turret_health.get("%s_%d" % [_sector, _slot], 0.0)) <= 0.0:
+			mode = "炮位不可用，仅观察；1 回舰桥，或切换其他炮位"
 		state = "%s %d号 · %s　%s" % [SECTOR_NAMES[_sector], _slot + 1, loadout[_sector][_slot], mode]
 	var phase := "第 %d 波准备：B 改装，空格开战" % _wave_index
 	if _battle_state == "active":
@@ -575,9 +581,16 @@ func _fire_sub_gun() -> Node3D:
 	shot.global_position = muzzle.global_position
 	return shot
 
+func _standard_speed_multiplier() -> float:
+	return 1.0
+
+func _standard_auto_interval() -> float:
+	return trial_auto_interval
+
 func _fire_main_gun() -> Node3D:
 	# 子弹使用当前炮口的世界坐标与局部 +Y 方向，不使用模型导出时的静态坐标。
 	var shot := TRIAL_PROJECTILE.new()
+	shot.scale_speed_at_fixed_range(_standard_speed_multiplier())
 	shot.direction = main_muzzle.global_basis.y.normalized()
 	$TrialProjectiles.add_child(shot)
 	shot.global_position = main_muzzle.global_position

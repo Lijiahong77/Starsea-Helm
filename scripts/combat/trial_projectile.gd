@@ -14,6 +14,8 @@ var interference_duration := 0.0
 var interference_movement_multiplier := 1.0
 var interference_attack_multiplier := 1.0
 var _age := 0.0
+var _clip_final_step := false
+var eligible_target := Callable() # Optional alternate main mount range/arc constraint.
 var homing_target: Node3D
 var homing_turn_degrees_per_second := 0.0
 
@@ -37,7 +39,15 @@ func _orient_missile() -> void:
 	var up := Vector3.UP if absf(direction.dot(Vector3.UP)) < 0.99 else Vector3.RIGHT
 	look_at(global_position + direction, up)
 
+## Standard gun only: trade flight time for speed, never add range on the last physics tick.
+func scale_speed_at_fixed_range(multiplier: float) -> void:
+	speed *= multiplier
+	lifetime /= multiplier
+	_clip_final_step = true
+
 func _physics_process(delta: float) -> void:
+	if _clip_final_step:
+		delta = minf(delta, lifetime - _age)
 	if is_instance_valid(homing_target) and not homing_target.is_queued_for_deletion() and homing_target.hp > 0.0:
 		var desired := (homing_target.global_position - global_position).normalized()
 		if desired.length_squared() > 0.0:
@@ -53,12 +63,31 @@ func _physics_process(delta: float) -> void:
 	var start := global_position
 	var finish := start + direction * speed * delta
 	# 线段检测避免高速弹丸一帧跨过目标；只检测试玩敌机，不检测船体。
+	var hit := first_contact(start, finish, get_tree().get_nodes_in_group("trial_enemies"), hit_radius, eligible_target)
+	var closest: Node3D = hit.get("enemy")
+	if closest != null:
+		global_position = hit.point
+		if explosion_radius > 0.0:
+			_explode(closest)
+		else:
+			_apply_damage(closest)
+		queue_free()
+		return
+	global_position = finish
+	_age += delta
+	if _age >= lifetime:
+		queue_free()
+
+## Both physical shots and beam pulses stop at the first shield/body surface.
+static func first_contact(start: Vector3, finish: Vector3, enemies: Array, projectile_radius: float, eligible := Callable()) -> Dictionary:
 	var closest: Node3D = null
 	var closest_t := INF
 	var segment := finish - start
 	var segment_length_sq := segment.length_squared()
-	for node in get_tree().get_nodes_in_group("trial_enemies"):
+	for node in enemies:
 		if not is_instance_valid(node) or node.is_queued_for_deletion() or node.hp <= 0.0:
+			continue
+		if eligible.is_valid() and not eligible.call(node):
 			continue
 		var enemy := node as Node3D
 		var t := -1.0
@@ -69,7 +98,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			# Original spherical hit volume, expanded by the projectile hit radius.
 			# Compare entry times, not center projections, across different enemies.
-			var radius: float = node.hit_radius + hit_radius
+			var radius: float = node.hit_radius + projectile_radius
 			var offset := start - enemy.global_position
 			var c := offset.length_squared() - radius * radius
 			if c <= 0.0:
@@ -84,18 +113,7 @@ func _physics_process(delta: float) -> void:
 		if t >= 0.0 and t < closest_t:
 			closest = enemy
 			closest_t = t
-	if closest != null:
-		global_position = start + segment * closest_t
-		if explosion_radius > 0.0:
-			_explode(closest)
-		else:
-			_apply_damage(closest)
-		queue_free()
-		return
-	global_position = finish
-	_age += delta
-	if _age >= lifetime:
-		queue_free()
+	return {} if closest == null else {"enemy": closest, "point": start + segment * closest_t}
 
 func _apply_damage(enemy: Node3D) -> void:
 	if interference_duration > 0.0 and enemy.has_method("apply_interference"):
@@ -110,10 +128,12 @@ func _explode(direct: Node3D) -> void:
 	_show_explosion(point)
 	# Snapshot the live candidates before callbacks can clear the wave. The direct
 	# target is always included once, even if its center lies outside the radius.
-	var targets: Array[Node3D] = [direct]
+	var targets: Array[Node3D] = []
+	if direct != null: targets.append(direct)
 	for node in get_tree().get_nodes_in_group("trial_enemies"):
 		if node != direct and is_instance_valid(node) and not node.is_queued_for_deletion() and node.hp > 0.0 and node.global_position.distance_squared_to(point) <= explosion_radius * explosion_radius:
-			targets.append(node)
+			if not eligible_target.is_valid() or eligible_target.call(node):
+				targets.append(node)
 	for enemy in targets:
 		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.hp > 0.0:
 			_apply_damage(enemy)

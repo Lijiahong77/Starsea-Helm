@@ -1,7 +1,44 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://d3nvp0ttoo0nv"]
 
-[ext_resource type="PackedScene" path="res://scenes/whitebox_view.tscn" id="1"]
-[ext_resource type="Script" path="res://features/gameplay/playable.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bc66flxq4yc72" path="res://scenes/whitebox_view.tscn" id="1"]
+[ext_resource type="Script" path="res://features/gameplay/interior_v01.gd" id="2"]
 
-[node name="PlayableIntegration" instance=ExtResource("1")]
+[sub_resource type="StyleBoxFlat" id="CooldownTrack"]
+bg_color = Color(0.025, 0.06, 0.07, 0.45)
+border_width_bottom = 1
+border_color = Color(0.72, 0.85, 0.86, 0.34)
+
+[sub_resource type="StyleBoxFlat" id="CooldownFill"]
+bg_color = Color(0.54, 0.92, 0.86, 0.62)
+
+[node name="PlayableIntegration" unique_id=1275742621 instance=ExtResource("1")]
 script = ExtResource("2")
+camera_point_defense_height = 1.6
+camera_point_defense_back = 3.0
+camera_rapid_height = 1.7
+camera_rapid_back = 3.0
+camera_heavy = Vector2(1.7, 3)
+camera_spread = Vector2(1.7, 3)
+camera_anti_air = Vector2(1.7, 3)
+camera_anti_armor = Vector2(1.7, 3)
+camera_area = Vector2(1.7, 3)
+camera_lance = Vector2(1.7, 3)
+takeover_look_down_degrees = 5.0
+takeover_reticle_distance = 100.0
+monitor_raise = 0.2
+monitor_size = 1.02
+monitor_tilt_degrees = -5.0
+monitor_outer_spacing = 0.15
+monitor_inner_spacing = 0.045
+bridge_camera_raise = 0.1
+
+[node name="WeaponCooldown" type="ProgressBar" parent="Overlay" parent_id_path=PackedInt32Array(1653048620) index="2" unique_id=2034061082]
+visible = false
+offset_right = 32.0
+offset_bottom = 4.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("CooldownTrack")
+theme_override_styles/fill = SubResource("CooldownFill")
+max_value = 1.0
+step = 0.0
+show_percentage = false

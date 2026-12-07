@@ -1,0 +1,4 @@
+{
+  "starburst": {"range": 100.0, "projectile_speed": 65.0, "damage": 16.0, "blast_radius": 12.0, "manual_interval": 1.1, "auto_interval": 2.4},
+  "beam": {"range": 100.0, "damage_per_tick": 3.0, "tick_interval": 0.15, "max_channel_seconds": 3.0, "manual_interval": 0.45, "auto_interval": 1.5, "visual_radius": 0.12}
+}

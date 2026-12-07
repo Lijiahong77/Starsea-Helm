@@ -62,7 +62,8 @@ func _intercept(origin: Vector3, target: Node3D) -> Vector3:
 	# 线性提前量；目标转弯时是近似预测，弹丸仍可能打空。
 	var velocity: Vector3 = target._heading * target.speed if target.is_physics_processing() else Vector3.ZERO
 	var relative := target.global_position - origin
-	var a: float = velocity.length_squared() - trial.trial_auto_projectile_speed * trial.trial_auto_projectile_speed
+	var speed: float = trial.trial_auto_projectile_speed * trial._standard_speed_multiplier()
+	var a: float = velocity.length_squared() - speed * speed
 	var b := 2.0 * relative.dot(velocity)
 	var c := relative.length_squared()
 	var time := -1.0
@@ -117,6 +118,8 @@ func _fire_at(key: String, target: Node3D) -> bool:
 	var shot := PROJECTILE.new()
 	shot.direction = muzzle.global_basis.y.normalized()
 	shot.speed = trial.trial_auto_projectile_speed
+	if key == "main":
+		shot.scale_speed_at_fixed_range(trial._standard_speed_multiplier())
 	shot.damage = trial.trial_auto_damage
 	shot.auto_source = key
 	trial.get_node("TrialProjectiles").add_child(shot)

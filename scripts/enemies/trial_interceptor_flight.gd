@@ -24,6 +24,7 @@ signal attack_requested(enemy: Node3D)
 @onready var visual: Node3D = $Interceptor
 @onready var hp: float = max_hp
 var target_provider: Callable
+var counter_return: RefCounted # Set by the playable factory; base scene keeps its own flight.
 var phase := "approach"
 var _heading := Vector3.ZERO
 var _phase_time := 0.0
@@ -31,6 +32,7 @@ var _attack_timer := 0.0
 var _target_key := ""
 var _retreat_heading := Vector3.ZERO
 var _orbit_altitude := 0.0
+var _turning_in := false # Throttle back to turn into the next run, not away through the boundary.
 var interference = preload("res://features/gameplay/interference_status.gd").new()
 var interference_visual: Node3D
 var hit_reaction = preload("res://features/gameplay/hit_reaction.gd").new()
@@ -66,6 +68,7 @@ func _physics_process(delta: float) -> void:
 func advance(delta: float) -> void:
 	if hp <= 0.0 or not target_provider.is_valid():
 		return
+	if counter_return != null and counter_return.advance(self, delta): return
 	var target: Dictionary = target_provider.call(global_position, _target_key)
 	if target.is_empty():
 		return
@@ -111,7 +114,13 @@ func advance(delta: float) -> void:
 	var up := Vector3.FORWARD if absf(_heading.dot(Vector3.UP)) > 0.99 else Vector3.UP
 	visual.look_at(visual.global_position + _heading, up, true)
 	var forward_dot := _heading.dot(to_target.normalized()) if distance > 0.001 else -1.0
-	var aimed := distance <= attack_range and forward_dot >= cos(deg_to_rad(fire_cone_degrees))
+	var aligned := forward_dot >= cos(deg_to_rad(fire_cone_degrees))
+	if _turning_in:
+		if not aligned:
+			global_position += _heading * speed * 0.25 * interference.movement * delta
+			return
+		_turning_in = false
+	var aimed := distance <= attack_range and aligned
 	# 太近且没有对准时先拉开，否则有限转弯半径会绕着目标打转。
 	if (phase == "intercept" or phase == "aim") and distance < break_distance + 3.0 and not aimed:
 		_start_retreat()
@@ -152,6 +161,11 @@ func advance(delta: float) -> void:
 			_target_key = ""
 	# 机头和速度同向；脱离时以有限转向率转向船外，不瞬间掉头。
 	global_position += _heading * speed * interference.movement * hit_reaction.speed_factor() * delta
+
+func finish_counter_return() -> void:
+	_turning_in = true
+	phase = "intercept"
+	_target_key = ""
 
 func _start_retreat() -> void:
 	phase = "retreat"

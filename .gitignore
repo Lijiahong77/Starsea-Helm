@@ -24,9 +24,9 @@ NVIDIA Corporation/
 logs/
 screenshots/
 Screenshots/
-*.png
-*.jpg
-*.jpeg
+/evidence/
+/tests/
+/docs/
 .workbuddy/
 
 # Python and editor caches

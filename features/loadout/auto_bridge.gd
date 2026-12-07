@@ -4,6 +4,10 @@ extends "res://scripts/combat/trial_auto_turrets.gd"
 var bridge: Node
 var muzzle_indices := {} # caller chooses; no implicit salvo/alternation
 
+## Missing timers start at the installed weapon's full interval on the first physics tick.
+func cooldown_remaining(key: String, interval: float) -> float:
+	return float(cooldowns.get(key, interval))
+
 func _physics_process(delta: float) -> void:
 	if trial == null or bridge == null or not trial.trial_auto_enabled or trial._battle_state != "active" or (trial._refit != null and trial._refit.visible):
 		return
@@ -16,12 +20,14 @@ func _physics_process(delta: float) -> void:
 		var info: Dictionary = {} if key == "main" else bridge.config(key)
 		if key != "main" and info.is_empty():
 			continue
-		var interval: float = trial.trial_auto_interval if key == "main" else float(info.auto_fire_interval)
+		var interval: float = trial._standard_auto_interval() if key == "main" else float(info.auto_fire_interval)
 		var manual_key: String = "main" if trial._view_index == 0 else "%s_%d" % [trial._sector, trial._slot]
 		if trial._main_control and manual_key == key:
 			cooldowns[key] = interval
 			continue
 		cooldowns[key] = maxf(0.0, float(cooldowns.get(key, interval)) - delta * timer_scale)
+		if key == "main" and is_zero_approx(cooldowns[key]):
+			cooldowns[key] = 0.0
 		if float(cooldowns[key]) > 0.0:
 			continue
 		var target := _select_target(key)

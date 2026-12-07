@@ -66,12 +66,12 @@ func clear_wave() -> bool:
 	active = false
 	crisis_cleared += 1
 	cleared_total += 1
-	for id in ["flak", "gatling", "spread", "area", "heavy", "lance", "anti_air"]:
+	for id in _variants:
 		var info := variant_info(id)
-		if not info.is_empty() and int(info["unlock_at_crisis"]) == cleared_total:
+		if not info.is_empty() and int(info["unlock_at_crisis"]) == _unlock_count():
 			_fresh.append({"kind": "variant", "id": id})
 	for id in _slots:
-		if int(_slots[id]["unlock_at"]) == cleared_total:
+		if int(_slots[id]["unlock_at"]) == _unlock_count():
 			_fresh.append({"kind": "slot", "id": id})
 	return true
 
@@ -87,12 +87,17 @@ func restart_run() -> void:
 	crisis_cleared = 0
 	_fresh.clear()
 
+## The playable adapter uses run clears; the historical simulation retains its total.
+func _unlock_count() -> int:
+	return cleared_total
+
 func is_slot_unlocked(id: String) -> bool:
-	return _slots.has(id) and cleared_total >= int(_slots[id]["unlock_at"])
+	return _slots.has(id) and _unlock_count() >= int(_slots[id]["unlock_at"])
 
 func is_variant_unlocked(id: String) -> bool:
 	var info := variant_info(id)
-	return not info.is_empty() and cleared_total >= int(info["unlock_at_crisis"])
+	var gate := int(info.get("unlock_at_crisis", -1))
+	return gate >= 0 and _unlock_count() >= gate
 
 func variant_info(id: String) -> Dictionary:
 	if id not in ["flak", "gatling", "spread", "area", "heavy", "lance", "anti_air"]:
