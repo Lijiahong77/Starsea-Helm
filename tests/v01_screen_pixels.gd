@@ -1,6 +1,6 @@
 extends SceneTree
 ## Black-box visual oracle: inspect the real cockpit render rather than just its material references.
-const OUT := "D:/GameProject/Starsea Helm Player Art v01 Integration/evidence/"
+const OUT := "D:/GameProject/Starsea Helm/evidence/"
 const PORTS := ["Port", "Fore", "Dorsal", "Starboard"]
 const CENTERS := [Color.CYAN, Color.MAGENTA, Color.YELLOW, Color.WHITE]
 const QUADS := [Color.RED, Color.LIME, Color.BLUE, Color(1,.5,0)]
