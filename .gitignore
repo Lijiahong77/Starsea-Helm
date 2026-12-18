@@ -24,9 +24,9 @@ NVIDIA Corporation/
 logs/
 screenshots/
 Screenshots/
-/evidence/
-/tests/
-/docs/
+*.png
+*.jpg
+*.jpeg
 .workbuddy/
 
 # Python and editor caches
@@ -40,3 +40,6 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# 本地验收证据（截图、日志、录像、导入桩）不进仓库
+evidence/

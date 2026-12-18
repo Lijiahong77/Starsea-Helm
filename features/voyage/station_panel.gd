@@ -7,6 +7,7 @@ var reward: Label
 var warning: Label
 var refit_note: Label
 var action: Label
+var checkpoint_status: Label
 const SEA := Color("9bdacf")
 const PAPER := Color("eaf4ef")
 const AMBER := Color("e9c589")
@@ -33,14 +34,16 @@ func _ready() -> void:
 	for block in [left, right]:
 		columns.add_child(block)
 		block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label(left, 15, SEA).text = "01  /  上段炮位记录"
+	label(left, 15, SEA).text = "01  /  到站时的炮况"
 	damage = label(left, 17, PAPER)
-	label(right, 15, SEA).text = "02  /  清波奖励"
+	label(right, 15, SEA).text = "02  /  到站时获得的奖励"
 	reward = label(right, 17, PAPER)
 	label(right, 15, SEA).text = "03  /  下段预警"
 	warning = label(right, 17, PAPER)
 	refit_note = label(left, 16, SEA)
 	refit_note.hide()
+	checkpoint_status = label(col, 15, SEA)
+	checkpoint_status.hide()
 	action = label(col, 17, AMBER)
 	action.text = "B  打开装配台　　　空格  保持当前装配并出发"
 	hide()
@@ -67,6 +70,12 @@ func present(stop: int, line: String, log_: String, receipt: String, forecast: S
 	reward.text = receipt if not receipt.is_empty() else "本段无新增奖励。"
 	warning.text = forecast
 	show()
+
+func checkpoint_feedback(message: String, success: bool) -> void:
+	checkpoint_status.text = message
+	checkpoint_status.modulate = Color.WHITE if success else Color("ffb38a")
+	checkpoint_status.show()
+	action.text = "B  打开装配台　　　空格  保持当前装配并出发　　　F8  保存并退出"
 
 func show_refit_note(note: String) -> void:
 	refit_note.visible = not note.is_empty()

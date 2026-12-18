@@ -40,6 +40,7 @@ func launch_star(source: String) -> Node3D:
 	var muzzle: Node3D = trial.main_muzzle
 	var shot := ROUND.new()
 	shot.name = "StarburstRound"
+	shot.visual_kind = "starburst"
 	shot.direction = muzzle.global_basis.y.normalized()
 	shot.speed = cfg.projectile_speed
 	shot.damage = cfg.damage
@@ -50,7 +51,6 @@ func launch_star(source: String) -> Node3D:
 	shot.eligible_target = eligible.bind(muzzle.global_position, float(cfg.range))
 	trial.get_node("TrialProjectiles").add_child(shot)
 	shot.global_position = muzzle.global_position
-	shot.get_child(0).scale = Vector3.ONE * 2.0
 	shell = shot
 	if source.is_empty(): trial._manual_cooldowns.main = interval(true)
 	return shot
@@ -71,16 +71,20 @@ func begin_beam(target: Node3D = null) -> Node3D:
 	mesh.bottom_radius = mesh.top_radius
 	mesh.height = 1.0
 	beam.mesh = mesh
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color(0.26, 0.93, 1.0)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://scripts/combat/beam_core.gdshader")
+	material.set_shader_parameter("ignition", 0.0)
 	beam.material_override = material
 	beam.hide() # The first physics sample sets the actual endpoints.
 	trial.get_node("TrialProjectiles").add_child(beam)
+	beam.create_tween().tween_property(material, "shader_parameter/ignition", 1.0, 0.07)
 	return beam
 
 func stop_beam() -> void:
 	if not has_beam(): return
+	if beam.visible and operational():
+		# Only a contracting collar on the weapon; never leave a line to the target.
+		ROUND.READOUT.beam_cutoff(trial.main_muzzle)
 	beam.hide()
 	beam.queue_free()
 	beam = null
@@ -134,7 +138,9 @@ func _physics_process(delta: float) -> void:
 	until_tick -= delta * pace
 	if until_tick <= 0.000001:
 		until_tick = float(cfg.tick_interval)
-		if not hit.is_empty(): hit.enemy.take_trial_damage(float(cfg.damage_per_tick), "main" if automatic else "")
+		if not hit.is_empty():
+			ROUND.READOUT.direct_contact(trial,hit.enemy,hit.point)
+			hit.enemy.take_trial_damage(float(cfg.damage_per_tick), "main" if automatic else "")
 	# Spend channel time even when aiming into space; a jam changes damage cadence, not the cap.
 	channel_left = maxf(0.0, channel_left - delta)
 	if channel_left <= 0.000001: stop_beam()

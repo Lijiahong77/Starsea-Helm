@@ -1,0 +1,264 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_01.glb" id="building_01"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_02.glb" id="building_02"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_03.glb" id="building_03"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_04.glb" id="building_04"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_05.glb" id="building_05"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_06.glb" id="building_06"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_07.glb" id="building_07"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_08.glb" id="building_08"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/sign_changeable.glb" id="sign_changeable"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_09.glb" id="building_09"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_10.glb" id="building_10"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_11.glb" id="building_11"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_12.glb" id="building_12"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_13.glb" id="building_13"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_14.glb" id="building_14"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_15.glb" id="building_15"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_16.glb" id="building_16"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_17.glb" id="building_17"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_18.glb" id="building_18"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_19.glb" id="building_19"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_20.glb" id="building_20"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_21.glb" id="building_21"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_22.glb" id="building_22"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_23.glb" id="building_23"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_24.glb" id="building_24"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/building_25.glb" id="building_25"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/runway.glb" id="runway"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/beacon.glb" id="beacon"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/streets.glb" id="streets"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/outer_apron.glb" id="outer_apron"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/approach_lamp.glb" id="approach_lamp"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/freight_apron.glb" id="freight_apron"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/cargo_01.glb" id="cargo_01"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/cargo_02.glb" id="cargo_02"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/station/cargo_03.glb" id="cargo_03"]
+
+[node name="station_layout" type="Node3D"]
+
+[node name="building_01" parent="." instance=ExtResource("building_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, -4.574996, 90)
+
+[node name="building_02" parent="." instance=ExtResource("building_02")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -58, -4.5749974, 57)
+
+[node name="building_03" parent="." instance=ExtResource("building_03")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -70, -4.5749989, 24)
+
+[node name="building_04" parent="." instance=ExtResource("building_04")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -63, -4.5750003, -11)
+
+[node name="building_05" parent="." instance=ExtResource("building_05")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -64, -4.5750017, -44)
+
+[node name="building_06" parent="." instance=ExtResource("building_06")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -71, -4.5750031, -77)
+
+[node name="building_07" parent="." instance=ExtResource("building_07")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, -4.5750041, -98)
+
+[node name="building_08" parent="." instance=ExtResource("building_08")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, -4.5750046, -106)
+
+[node name="sign_changeable" parent="." instance=ExtResource("sign_changeable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.8299966, -89)
+
+[node name="building_09" parent="." instance=ExtResource("building_09")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -4.5750041, -100)
+
+[node name="building_10" parent="." instance=ExtResource("building_10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, -4.5750041, -93)
+
+[node name="building_11" parent="." instance=ExtResource("building_11")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 79, -4.5750027, -60)
+
+[node name="building_12" parent="." instance=ExtResource("building_12")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 88, -4.5750008, -27)
+
+[node name="building_13" parent="." instance=ExtResource("building_13")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 68, -4.5749993, 16)
+
+[node name="building_14" parent="." instance=ExtResource("building_14")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 68, -4.5749974, 54)
+
+[node name="building_15" parent="." instance=ExtResource("building_15")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 58, -4.574996, 91)
+
+[node name="building_16" parent="." instance=ExtResource("building_16")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -116, -4.5749965, 79)
+
+[node name="building_17" parent="." instance=ExtResource("building_17")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -120, -4.5749984, 29)
+
+[node name="building_18" parent="." instance=ExtResource("building_18")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -118, -4.5750008, -23)
+
+[node name="building_19" parent="." instance=ExtResource("building_19")]
+transform = Transform3D(-0, -0, -1, 0, 1, -0, 1, -0, -0, -113, -4.5750036, -84)
+
+[node name="building_20" parent="." instance=ExtResource("building_20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, -4.575006, -141)
+
+[node name="building_21" parent="." instance=ExtResource("building_21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -4.575006, -145)
+
+[node name="building_22" parent="." instance=ExtResource("building_22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, -4.575006, -138)
+
+[node name="building_23" parent="." instance=ExtResource("building_23")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 132, -4.5750031, -75)
+
+[node name="building_24" parent="." instance=ExtResource("building_24")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 132, -4.5750003, -6)
+
+[node name="building_25" parent="." instance=ExtResource("building_25")]
+transform = Transform3D(-0, 0, 1, -0, 1, -0, -1, -0, -0, 128, -4.5749965, 74)
+
+[node name="runway" parent="." instance=ExtResource("runway")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.124999, 18)
+
+[node name="beacon" parent="." instance=ExtResource("beacon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, -4.5750022, -59.5)
+
+[node name="streets" parent="." instance=ExtResource("streets")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -5.5349998, 3.0000002)
+
+[node name="outer_apron" parent="." instance=ExtResource("outer_apron")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -5.4550009, -22.25)
+
+[node name="approach_lamp" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5750031, -76)
+
+[node name="approach_lamp_02" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5750031, -76)
+
+[node name="approach_lamp_03" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5750027, -64)
+
+[node name="approach_lamp_04" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5750027, -64)
+
+[node name="approach_lamp_05" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5750022, -52)
+
+[node name="approach_lamp_06" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5750022, -52)
+
+[node name="approach_lamp_07" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5750017, -40)
+
+[node name="approach_lamp_08" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5750017, -40)
+
+[node name="approach_lamp_09" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5750012, -28)
+
+[node name="approach_lamp_10" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5750012, -28)
+
+[node name="approach_lamp_11" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5750003, -16)
+
+[node name="approach_lamp_12" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5750003, -16)
+
+[node name="approach_lamp_13" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749998, -3.9999998)
+
+[node name="approach_lamp_14" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749998, -3.9999998)
+
+[node name="approach_lamp_15" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749993, 8)
+
+[node name="approach_lamp_16" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749993, 8)
+
+[node name="approach_lamp_17" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749989, 20)
+
+[node name="approach_lamp_18" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749989, 20)
+
+[node name="approach_lamp_19" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749984, 32)
+
+[node name="approach_lamp_20" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749984, 32)
+
+[node name="approach_lamp_21" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749979, 44)
+
+[node name="approach_lamp_22" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749979, 44)
+
+[node name="approach_lamp_23" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749974, 56)
+
+[node name="approach_lamp_24" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749974, 56)
+
+[node name="approach_lamp_25" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749969, 68)
+
+[node name="approach_lamp_26" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749969, 68)
+
+[node name="approach_lamp_27" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.5749965, 80)
+
+[node name="approach_lamp_28" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.5749965, 80)
+
+[node name="approach_lamp_29" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.574996, 92)
+
+[node name="approach_lamp_30" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.574996, 92)
+
+[node name="approach_lamp_31" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -4.574995, 104)
+
+[node name="approach_lamp_32" parent="." instance=ExtResource("approach_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4.574995, 104)
+
+[node name="freight_apron" parent="." instance=ExtResource("freight_apron")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, -5.1750016, -37)
+
+[node name="cargo_01" parent="." instance=ExtResource("cargo_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -4.5650024, -52)
+
+[node name="cargo_02" parent="." instance=ExtResource("cargo_02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.799999, -4.5650024, -52)
+
+[node name="cargo_03" parent="." instance=ExtResource("cargo_03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.599998, -4.5650024, -52)
+
+[node name="cargo_01_02" parent="." instance=ExtResource("cargo_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -4.565002, -42)
+
+[node name="cargo_02_02" parent="." instance=ExtResource("cargo_02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.799999, -4.565002, -42)
+
+[node name="cargo_03_02" parent="." instance=ExtResource("cargo_03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.599998, -4.565002, -42)
+
+[node name="cargo_01_03" parent="." instance=ExtResource("cargo_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -4.5650015, -32)
+
+[node name="cargo_02_03" parent="." instance=ExtResource("cargo_02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.799999, -4.5650015, -32)
+
+[node name="cargo_03_03" parent="." instance=ExtResource("cargo_03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.599998, -4.5650015, -32)
+
+[node name="cargo_01_04" parent="." instance=ExtResource("cargo_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -4.565001, -22)
+
+[node name="cargo_02_04" parent="." instance=ExtResource("cargo_02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.799999, -4.565001, -22)
+
+[node name="cargo_03_04" parent="." instance=ExtResource("cargo_03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.599998, -4.565001, -22)

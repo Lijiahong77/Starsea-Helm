@@ -1,7 +1,8 @@
 extends Node3D
-## A single port-bow repair gantry in the shared world. No gameplay, camera or HUD ownership.
-@export var berth_position := Vector3(-82, 15, -130)
-@export_range(0.2, 6.0, 0.1) var approach_seconds := 1.5
+## The port stays fixed. Translate the ship plus eye during peaceful approach;
+## each SubViewport has its own transform space, so offset its camera too.
+const AIR_ENTRY := Vector3(7, 25, 137)
+@export_range(0.2, 8.0, 0.1) var approach_seconds := 5.4
 @export_range(-60.0, 0.0, 0.5) var cabin_db := -26.0
 @export_range(-60.0, 0.0, 0.5) var dock_latch_db := -12.0
 
@@ -12,22 +13,43 @@ static var _latch_pcm: AudioStreamWAV
 var _phase := ""
 var _stop := -1
 var _berth: Node3D
-var _bridge: MeshInstance3D
-var _motion: Tween
+
 var _mix: Tween
 var _fan: AudioStreamPlayer
 var _latch: AudioStreamPlayer
 var _sounded_stop: Variant = null
+var _port: Node3D
+var _planet: MeshInstance3D
+var _rig: Node3D
+var _rig_origin := Vector3.ZERO
+var _feed_origins := {}
+var _world_env: WorldEnvironment
+var _space: Environment
+var _day: Environment
+var service_required := false
+var weather := preload("res://features/voyage/orbital_weather.gd").new()
 
 func _ready() -> void:
 	if not _berth:
 		_build_berth()
 		_build_audio()
+		var parent := get_parent()
+		if parent is Node3D and parent.has_node("Ship") and parent.has_node("LiveFeeds"):
+			_rig = parent; _rig_origin = _rig.position
+			for feed in parent.get_node("LiveFeeds").get_children():
+				var eye := feed.get_node_or_null("Camera3D") as Camera3D
+				if eye: _feed_origins[eye] = eye.position
+			_world_env = parent.get_node("WorldEnvironment"); _space = _world_env.environment
+			_day = _space.duplicate(); _day.background_mode = Environment.BG_SKY
+			var sky_mat := ProceduralSkyMaterial.new()
+			sky_mat.sky_top_color = Color("517e91"); sky_mat.sky_horizon_color = Color("e5c6a0")
+			sky_mat.ground_horizon_color = Color("dcb99c"); sky_mat.ground_bottom_color=Color("817267")
+			var sky := Sky.new(); sky.sky_material = sky_mat; _day.sky = sky
 	_apply_phase()
 
 func _exit_tree() -> void:
-	if _motion:
-		_motion.kill()
+	_offset_ship(Vector3.ZERO)
+	if is_instance_valid(_world_env): _world_env.environment = _space
 	if _mix:
 		_mix.kill()
 	_phase = ""
@@ -45,59 +67,52 @@ func set_phase(phase: String, stop_index: int) -> void:
 
 func _apply_phase() -> void:
 	_update_sound()
-	if _motion:
-		_motion.kill()
 	_berth.visible = _phase in ["approach", "docked"]
-	_bridge.visible = _phase == "docked"
+	_planet.visible = _phase == "cruise" and _stop > 0
+	weather.cover(0.0,0.0)
+	if _planet.visible: weather.identify(_stop)
+	if _planet.visible or _berth.visible: _port.prepare()
+	if is_instance_valid(_world_env): _world_env.environment = _day if _berth.visible else _space
+	if _berth.visible:
+		_port.set_berth_service(_phase == "docked", service_required)
+		_port.identify(maxi(1,_stop))
+		if _day: weather.color_sky(_day.sky.sky_material,maxi(1,_stop))
 	if _phase == "approach":
-		_berth.position = berth_position * 1.85
-		_motion = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		_motion.tween_property(_berth, "position", berth_position, approach_seconds)
+		_offset_ship(AIR_ENTRY)
+		weather.cover(1.0,1.0)
 	else:
-		_berth.position = berth_position
+		_offset_ship(Vector3.ZERO)
+
+
+## The same clock that changes phase drives both sides of the concealed cut.
+## No drifting tween or rendered frame with clear air between the two worlds.
+func transit_sample(t: float) -> void:
+	if _phase == "cruise" and _stop>0:
+		_offset_ship(weather.CENTER.normalized()*424.0*smoothstep(0.0,1.0,t))
+		weather.cover(smoothstep(0.60,0.93,t),t)
+	elif _phase == "approach":
+		weather.cover(1.0-smoothstep(0.03,0.36,t),1.0+t)
+		_descend(sin(t*PI*0.5))
+
+func _descend(t: float) -> void:
+	_offset_ship(Vector3(AIR_ENTRY.x*(1.0-t), AIR_ENTRY.y*pow(1.0-t,1.35), AIR_ENTRY.z*(1.0-t)))
+
+func _offset_ship(offset: Vector3) -> void:
+	if not is_instance_valid(_rig): return
+	_rig.position = _rig_origin + offset
+	for eye in _feed_origins:
+		if is_instance_valid(eye): eye.position = _feed_origins[eye] + offset
 
 func _build_berth() -> void:
 	_berth = Node3D.new()
 	_berth.name = "Berth"
 	add_child(_berth)
-	_berth.rotation_degrees.y = -19
-	var hull := _paint(Color("677e8c"))
-	var rib := _paint(Color("344b5a"))
-	var cabin := _paint(Color("91a5a9"))
-	var strip := _paint(Color("cebc8b"), true)
-	# One asymmetric dry-dock frame, not a fleet of small blinking contacts.
-	_box(Vector3(0,-3,0), Vector3(25,2.4,4), hull)
-	_box(Vector3(-8,0,0), Vector3(3.4,16,4.5), hull)
-	_box(Vector3(-5,7,0), Vector3(9,2,5), cabin)
-	_box(Vector3(-4,7,2.6), Vector3(6.5,0.65,0.3), strip)
-	_box(Vector3(9,0,0), Vector3(2,7.5,3.2), hull)
-	_box(Vector3(7,3.7,0), Vector3(6,1.4,3.8), cabin)
-	_box(Vector3(4,-5.7,0), Vector3(11,3.7,5.6), rib)
-	for x in [0,4,8]:
-		_box(Vector3(x,-5.6,3), Vector3(2.7,2.2,0.6), hull)
-	var brace := _box(Vector3(-4,0,0), Vector3(1.2,8.4,2), rib)
-	brace.rotation_degrees.z = -37
-	# A continuous gangway spans the opening on lock: shape changes even in grayscale / mute.
-	_bridge = _box(Vector3(0,2,0), Vector3(17,1.0,2.5), strip)
-	_bridge.name = "LockedGangway"
+	_berth.top_level = true
+	_port = preload("res://features/voyage/surface_port.gd").new(); _berth.add_child(_port)
 
-func _paint(color: Color, unshaded := false) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	if unshaded:
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	return mat
-
-func _box(at: Vector3, size: Vector3, mat: Material) -> MeshInstance3D:
-	var block := BoxMesh.new()
-	block.size = size
-	block.material = mat
-	var piece := MeshInstance3D.new()
-	piece.mesh = block
-	piece.position = at
-	piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_berth.add_child(piece)
-	return piece
+	_planet = MeshInstance3D.new(); _planet.name="DestinationLimb"
+	var sphere:=SphereMesh.new();sphere.radius=175;sphere.height=350
+	_planet.mesh=sphere;add_child(_planet);weather.setup(self,_planet)
 
 func _build_audio() -> void:
 	if not _fan_pcm:

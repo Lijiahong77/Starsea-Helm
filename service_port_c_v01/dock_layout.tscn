@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://service_port_c_v01/dock/base_fixed.glb" id="base_fixed"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/dock/rotary_deck.glb" id="rotary_deck"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/dock/cradle_fore.glb" id="cradle_fore"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/dock/cradle_aft.glb" id="cradle_aft"]
+[ext_resource type="PackedScene" path="res://service_port_c_v01/dock/crane_assembly.glb" id="crane_assembly"]
+
+[node name="dock_layout" type="Node3D"]
+
+[node name="base_fixed" parent="." instance=ExtResource("base_fixed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2800002, 2e-07)
+
+[node name="rotary_deck" parent="." instance=ExtResource("rotary_deck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5500002, 2e-07)
+
+[node name="cradle_fore" parent="rotary_deck" instance=ExtResource("cradle_fore")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5999999, -8.0000002)
+
+[node name="cradle_aft" parent="rotary_deck" instance=ExtResource("cradle_aft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6000004, 5.9999998)
+
+[node name="crane_assembly" parent="rotary_deck" instance=ExtResource("crane_assembly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6000009, 14.399075)

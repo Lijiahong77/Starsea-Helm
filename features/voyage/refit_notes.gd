@@ -15,7 +15,10 @@ static func preview(key: String, current: Dictionary, candidate: Dictionary, pre
 		var value := str(float(candidate[spec[0]] )).trim_suffix(".0")
 		if not current.is_empty(): value = str(float(current[spec[0]])).trim_suffix(".0") + "→" + value
 		stats.append(str(spec[1]) + " " + value + str(spec[2]))
-	return context + "\n" + operation + old + name_ + "　·　" + "　".join(stats)
+	var comparison := context + "\n" + operation + old + name_ + "　·　" + "　".join(stats)
+	if float(candidate.get("interference_duration", 0)) > 0.0:
+		comparison += "\n" + str(candidate.desc)
+	return comparison
 
 ## Compare the two actual departure manifests; equipping and reverting is not a change.
 static func link_departures(now: Dictionary, previous: Dictionary) -> void:

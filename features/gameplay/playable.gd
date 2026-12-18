@@ -8,6 +8,16 @@ const LOADOUT_BRIDGE = preload("res://features/loadout/loadout_bridge.gd")
 const LOADOUT_UI = preload("res://features/loadout/loadout_ui.gd")
 const AUTO_BRIDGE = preload("res://features/gameplay/auto_lead.gd")
 var loadout_bridge: Node
+const WRECK_VISUALS := preload("res://features/gameplay/wreck_visuals.gd")
+var _wreck_visuals: WRECK_VISUALS
+
+func _sync_wreck_visuals() -> void:
+	if _wreck_visuals: _wreck_visuals.sync(_turret_health, loadout_bridge.slots)
+
+func _sync_visual_slots() -> void:
+	super._sync_visual_slots()
+	_sync_wreck_visuals()
+
 ## Trial-only per-physical-mount manual timers; switching control never clears them.
 var _manual_cooldowns := {}
 var _main_manual_interval := 0.0
@@ -56,6 +66,7 @@ func _set_view(index: int) -> void:
 	super._set_view(index)
 	if index == 0:
 		camera.global_position.y += bridge_camera_raise
+	if is_instance_valid(_sector_readout): _update_battle_status()
 
 func _apply_rotation() -> void:
 	super._apply_rotation()
@@ -140,6 +151,7 @@ func equip_main_variant(id: String) -> bool:
 		return false
 	_refit.current_main = progression.main_variant
 	_refit.set_loadout(loadout)
+	_save_berth()
 	_update_instructions()
 	return true
 
@@ -165,6 +177,8 @@ func _equip_model(sector: String, index: int, model_id: String) -> void:
 		_turret_health.erase("%s_%d" % [sector, index])
 		_update_battle_status()
 	_refit.set_loadout(loadout)
+	_save_berth()
+
 var progression = PROGRESSION.new()
 var _standard_growth: Dictionary = progression._read("res://features/gameplay/standard_gun_growth.json")
 var enemy_factory: Node3D
@@ -180,17 +194,22 @@ var _wave_reward_summary := ""
 
 const LOGBOOK := preload("res://features/voyage/station_log.gd")
 const STATION_PANEL := preload("res://features/voyage/station_panel.gd")
+var dock_console
 const STATION_CUES := preload("res://features/voyage/station_cues.gd")
 const CONTACT_WATCH := preload("res://features/voyage/contact_watch.gd")
 enum NoticeRank { ROUTINE, SHIELD_BREAK, JAM, LOST }
 var _notice_rank := NoticeRank.ROUTINE
 var _contacts := ""
+var _local_contacts := {}
+var _sector_readout: PanelContainer
 var _contact_timer := 0.0
 const BASE_KINDS := ["interceptor", "bomber", "armored", "jammer", "drone_carrier"]
 @export_group("Voyage")
-@export_range(0.25, 6.0, 0.05) var disengage_seconds := 1.6
-@export_range(0.25, 6.0, 0.05) var approach_seconds := 1.8
+@export_range(0.25, 8.0, 0.05) var disengage_seconds := 4.2
+@export_range(0.25, 8.0, 0.05) var approach_seconds := 5.4
 @export_group("")
+var checkpoint := preload("res://features/voyage/station_checkpoint.gd").new()
+var _opening_checkpoint_hint := ""
 var voyage_phase := "cruise"
 var voyage_panel: PanelContainer
 var station_cues: Node3D
@@ -213,9 +232,16 @@ func _setup_voyage() -> void:
 	voyage_panel = STATION_PANEL.new()
 	voyage_panel.name = "StationLog"
 	$Overlay.add_child(voyage_panel)
+	_sector_readout = preload("res://features/voyage/sector_readout.gd").new()
+	_sector_readout.name = "SectorReadout"; $Overlay.add_child(_sector_readout)
 	station_cues = STATION_CUES.new()
 	station_cues.name = "station_cues"
+	station_cues.approach_seconds = approach_seconds
 	add_child(station_cues)
+	dock_console = preload("res://features/voyage/dock_console.gd").new()
+	dock_console.name = "DockConsole"
+	$Overlay.add_child(dock_console)
+	dock_console.setup(self)
 	var pause_help := preload("res://features/voyage/pause_help.gd").new()
 	pause_help.name = "PauseHelp"
 	pause_help.audio = bridge_audio
@@ -230,30 +256,54 @@ func _set_voyage_phase(next: String, duration := -1.0) -> void:
 	if bridge_audio: bridge_audio.clear()
 	_notice_rank = NoticeRank.ROUTINE
 	_contacts = ""
+	_local_contacts.clear()
 	_contact_timer = 0.0
-	_update_battle_status()
 	voyage_phase = next
+	_update_battle_status()
 	_voyage_timer = duration
-	if station_cues: station_cues.set_phase(next, progression.crisis_cleared)
+	if station_cues:
+		station_cues.service_required = false
+		for row: Dictionary in last_damage_report.values():
+			if row.get("status", "") in ["lost", "damaged"]:
+				station_cues.service_required = true
+				break
+		station_cues.set_phase(next, progression.crisis_cleared)
 	if next == "docked":
 		voyage_panel.present(progression.crisis_cleared, LOGBOOK.technician_line(last_damage_report), LOGBOOK.describe(last_damage_report), _wave_reward_summary, LOGBOOK.forecast(preview_next_wave()))
 		voyage_panel.show_refit_note(REFIT_NOTES.receipt(last_damage_report, progression.main_variants, loadout_bridge.variants))
+		_set_ui_mode(true)
+		dock_console.enter()
 	elif voyage_panel: voyage_panel.hide()
+	if next != "docked" and dock_console and dock_console.visible:
+		dock_console.leave()
+		_sector = ""
+		_set_view(0)
+		_set_ui_mode(false)
 	_sync_voyage_hud()
 	_update_instructions()
 
 func _sync_voyage_hud() -> void:
 	if not voyage_panel: return
 	var fitting := _refit.visible
-	voyage_panel.visible = voyage_phase == "docked" and not fitting
+	# The old receipt remains the formatter/backing data, never a second dock HUD.
+	voyage_panel.visible = false
 	instructions.visible = not fitting and voyage_phase not in ["docked", "defeat"]
-	_battle_status.visible = not fitting and _voyage_timer < 0.0 and voyage_phase not in ["docked", "defeat"]
-	_hit_notice.visible = not fitting and _voyage_timer < 0.0
+	_battle_status.visible = not fitting and _voyage_timer < 0.0 and voyage_phase not in ["docked", "defeat"] and not _show_sector_readout()
+	_sector_readout.visible = _show_sector_readout()
+	_hit_notice.visible = not fitting and _voyage_timer < 0.0 and voyage_phase != "docked"
 
 func _advance_transit() -> void:
 	if _voyage_timer < 0.0: return
 	if voyage_phase == "cruise": _set_voyage_phase("approach", approach_seconds)
-	elif voyage_phase == "approach": _set_voyage_phase("docked")
+	elif voyage_phase == "approach":
+		# Service the arriving loadout. Keep the previous leg's actual damage
+		# record immutable; reloading a checkpoint does not replay this repair.
+		for key in last_damage_report:
+			var row: Dictionary = last_damage_report[key]
+			if row.status in ["lost", "damaged"]: _turret_health[key] = row.start_hp
+		_sync_wreck_visuals()
+		_set_voyage_phase("docked")
+		_save_berth()
 
 func _open_refit() -> void:
 	if _voyage_timer >= 0.0: return
@@ -271,6 +321,15 @@ func set_tactical_trial_override(id: String) -> void:
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
+		# F2 inherits this scene but deliberately uses the original cabin and feeds.
+		if not _uses_voyage() and has_node("BridgeInterior"):
+			$BridgeInterior.free()
+			if has_node("Ship/PlayerExterior"): $Ship/PlayerExterior.free()
+			for n in $Ship.find_children("*", "", true, false):
+				if n.has_meta("legacy_cabin"): n.layers = 1
+			for n in get_tree().get_nodes_in_group("authored_turret"):
+				if is_ancestor_of(n): n.free()
+			$PlayerCamera.set_cull_mask_value(18, true)
 		_place_bridge_monitors()
 	loadout = {"port": ["point_defense", ""], "starboard": ["point_defense", ""], "dorsal": ["point_defense", ""]}
 	super._ready()
@@ -289,6 +348,10 @@ func _ready() -> void:
 	for sector in ["port", "starboard", "dorsal"]:
 		if not loadout_bridge.install(sector, 0, "point_defense", "flak"):
 			push_error("Initial turret model failed: " + sector)
+	# The F2 arena deliberately zeros healthy mounts to isolate its chosen weapon.
+	if _uses_voyage():
+		_wreck_visuals = WRECK_VISUALS.new()
+		_wreck_visuals.bind_bow(main_yaw.get_parent())
 	var old_auto := get_node("TrialAutoTurrets")
 	remove_child(old_auto)
 	old_auto.queue_free()
@@ -315,9 +378,85 @@ func _ready() -> void:
 	enemy_factory.jammer_hit.connect(_apply_jam)
 	add_child(enemy_factory)
 	_setup_voyage()
+	if _uses_voyage(): _init_checkpoint.call_deferred()
 	_battle_state = "preparing"
 	_combat_started = false
 	_update_instructions()
+
+func _init_checkpoint() -> void:
+	checkpoint.configure(self)
+	if checkpoint.exists():
+		_opening_checkpoint_hint = "F9  继续上次停泊　·　空格另开航程（下次停泊替换旧档）"
+	_update_instructions()
+
+func _opening_berth() -> bool:
+	return _uses_voyage() and voyage_phase == "cruise" and _voyage_timer < 0.0 and _battle_state == "preparing" and progression.wave_index == 0
+
+func _save_berth() -> bool:
+	if checkpoint.path.is_empty() or voyage_phase != "docked" or _battle_state != "preparing": return false
+	var ok := checkpoint.save_station(checkpoint.capture(self))
+	voyage_panel.checkpoint_feedback(checkpoint.message, ok)
+	if dock_console and dock_console.visible: dock_console.save_info(checkpoint.message,ok)
+	if not ok and _refit.visible: _refit.selection.text = checkpoint.message
+	return ok
+
+func _checkpoint_key(event: InputEvent) -> bool:
+	if checkpoint.path.is_empty() or not event is InputEventKey or event.echo or not event.pressed: return false
+	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed or _refit.visible: return false
+	if event.keycode == KEY_F8 and voyage_phase == "docked":
+		if _save_berth(): get_tree().quit()
+		return true
+	if event.keycode == KEY_F9 and _opening_berth() and checkpoint.exists():
+		var d := checkpoint.read_station()
+		if not d.is_empty() and _restore_berth(d):
+			voyage_panel.checkpoint_feedback(checkpoint.message, true)
+			dock_console.save_info(checkpoint.message,true)
+		else:
+			_opening_checkpoint_hint = checkpoint.message if d.is_empty() else "装配资源不可用；未读取存档。"
+			_update_instructions()
+		return true
+	return false
+
+func _install_checkpoint_fit(side: String, index: int, model: String) -> bool:
+	if model.is_empty(): return loadout_bridge.uninstall(side, index)
+	return loadout_bridge.install(side, index, "lance" if model == "interference" else model, REFIT_VARIANTS[model])
+
+func _restore_berth(d: Dictionary) -> bool:
+	# Validate the complete document first; apply visual mounts before committing progression.
+	var fits := loadout.duplicate(true)
+	var changed := []
+	for side: String in fits:
+		for i in 2:
+			var v: String = d.slots[side + ("2" if i == 1 else "")]
+			var model := "" if v.is_empty() else str(REFIT_VARIANTS.find_key(v))
+			if model != loadout[side][i]:
+				if not _install_checkpoint_fit(side, i, model):
+					for item in changed: _install_checkpoint_fit(item[0], item[1], item[2])
+					return false
+				changed.append([side, i, loadout[side][i]])
+			fits[side][i] = model
+	progression.wave_index = int(d.stop)
+	progression.crisis_cleared = int(d.stop)
+	progression.cleared_total = int(d.total)
+	progression._loadout = d.slots.duplicate()
+	progression.main_variant = d.main
+	progression._fresh.clear() # Receipt is history, not a new clear/unlock event.
+	loadout = fits
+	_refit.current_main = d.main
+	_refit.set_loadout(loadout)
+	_turret_health = d.hp.duplicate()
+	_sync_visual_slots()
+	_wave_index = int(d.stop) + 1
+	last_damage_report = d.report.duplicate(true)
+	_wave_reward_summary = d.reward
+	tactical.begin_run(d.seed.to_int())
+	tactical._rng.state = d.rng.to_int()
+	tactical._last_id = d.last
+	_sector = ""
+	_set_view(0)
+	_set_ui_mode(false)
+	_set_voyage_phase("docked") # No clear, RNG commit, reward signal or automatic re-save.
+	return true
 
 func _manual_ready(key: String) -> bool:
 	return float(_manual_cooldowns.get(key, 0.0)) <= 0.0
@@ -425,6 +564,7 @@ func _spawn_variant_shots(pose: Dictionary, cfg: Dictionary, source: String, tar
 	for i in range(count):
 		var angle := 0.0 if count == 1 else fan * (float(i) / float(count - 1) - 0.5)
 		var shot = TRIAL_PROJECTILE.new()
+		shot.visual_kind = "interference" if cfg.get("interference_duration", 0.0) > 0.0 else str(pose.get("model_id", "point_defense"))
 		shot.direction = direction.rotated(axis, angle).normalized()
 		shot.speed = float(cfg.projectile_speed)
 		shot.damage = float(cfg.projectile_damage)
@@ -451,12 +591,14 @@ func _process(delta: float) -> void:
 		_contact_timer -= delta
 		if _contact_timer <= 0.0:
 			_contact_timer = 0.4
-			var contacts := CONTACT_WATCH.describe($Ship, $Interceptors, _alive, not _tactical_hint.is_empty())
-			if contacts != _contacts:
-				_contacts = contacts
+			var report := CONTACT_WATCH.scan($Ship, $Interceptors, _alive, not _tactical_hint.is_empty())
+			if report.overview != _contacts or report.sides != _local_contacts:
+				_contacts = report.overview
+				_local_contacts = report.sides
 				_update_battle_status()
 	if _voyage_timer >= 0.0:
 		_voyage_timer = maxf(0.0, _voyage_timer - delta)
+		station_cues.transit_sample(clampf(1.0-_voyage_timer/(disengage_seconds if voyage_phase=="cruise" else approach_seconds),0.0,1.0))
 		if _voyage_timer == 0.0: _advance_transit()
 	for key in _manual_cooldowns:
 		_manual_cooldowns[key] = maxf(0.0, float(_manual_cooldowns[key]) - delta)
@@ -504,7 +646,7 @@ func _update_instructions() -> void:
 	if instructions != null:
 		if _voyage_timer >= 0.0:
 			var stop: int = progression.crisis_cleared
-			var transit := "航段 %02d  /  脱离交战区" % stop if voyage_phase == "cruise" else STATION_PANEL.station_name(stop) + "  /  正在接近泊位"
+			var transit := "航段 %02d  /  脱离战区，驶向地表" % stop if voyage_phase == "cruise" else STATION_PANEL.station_name(stop) + "  /  地表进近 · 正在下降"
 			instructions.text = transit + "\n空格  跳过此段　·　也可等待自动靠站"
 			return
 		if _uses_voyage() and voyage_phase in ["cruise", "battle"]:
@@ -515,10 +657,11 @@ func _update_instructions() -> void:
 			instructions.text = instructions.text.replace("视角：舰桥", "视角：舰桥 · %s" % progression.main_variants[progression.main_variant].display_name)
 			if _main_control and progression.main_variant == "beam":
 				instructions.text = instructions.text.replace("左键发射", "按住左键照射，松开即停；能量耗尽后冷却")
-		if _battle_state == "active" and not _tactical_hint.is_empty():
+		if _battle_state == "active" and not _tactical_hint.is_empty() and (_view_index == 0 or not _uses_voyage()):
 			instructions.text += "\n" + _tactical_hint
 		elif _battle_state == "preparing" and not _wave_reward_summary.is_empty():
 			instructions.text += "\n" + _wave_reward_summary
+		if _opening_berth() and not _opening_checkpoint_hint.is_empty(): instructions.text += "\n" + _opening_checkpoint_hint
 		if _can_open_test_bench(): instructions.text += "\nF2 舰桥测试台（独立试验）"
 
 func _can_open_test_bench() -> bool:
@@ -540,7 +683,8 @@ func _bridge_prompt() -> String:
 		if float(_turret_health.get(key, 0)) <= 0:
 			hint = "%s已失守，仅观察。　2 左舷　3 右舷　4 顶部　1 回舰桥" % seat
 		elif _main_control:
-			var trigger := "按住左键照射，松开即停" if key == "main" and progression.main_variant == "beam" else "左键发射"
+			if key == "main": seat = str(progression.main_variants[progression.main_variant].display_name)
+			var trigger := "按住左键照射，松开即停" if key == "main" and progression.main_variant == "beam" else "左键单击发射"
 			hint = "%s接管中　·　%s　·　右键交还自动" % [seat, trigger if not opening else "鼠标瞄准，出发后可开火"]
 		elif _view_index == 0:
 			hint = "视角：舰桥　·　右键接管主炮\n观察：2 左舷　3 右舷　4 顶部　5 舰尾　·　中键选屏"
@@ -560,14 +704,30 @@ func _show_monitor_menu(sector: String, pointer: Vector2) -> void:
 func is_turret_jammed(key: String) -> bool:
 	return float(_jammed.get(key, 0.0)) > 0.0
 
+func _show_sector_readout() -> bool:
+	return voyage_phase == "battle" and _wave_active() and _view_index != 0 and not _refit.visible
+
 func _update_battle_status() -> void:
 	super._update_battle_status()
+	if not is_instance_valid(_sector_readout): return
+	_sector_readout.hide()
 	if _uses_voyage() and _wave_active():
 		var affected := PackedStringArray()
 		for key in _jammed:
 			if _starting_mounts.has(key) and _live_jam_mount(key): affected.append(_starting_mounts[key].name)
 		for i in range(0, affected.size(), 2):
 			_battle_status.text += ("\n受干扰：" if i == 0 else "\n　　　　") + "、".join(affected.slice(i, i + 2))
+		if voyage_phase == "battle":
+			_battle_status.visible = _view_index == 0 and not _refit.visible
+		if _show_sector_readout():
+			var sector_bearing: String = {"port":"左舷","starboard":"右舷","dorsal":"上方"}.get(_sector,"舰尾")
+			var seat := "舰尾监控  /  仅观察"
+			if _view_index != 7:
+				var key := "%s_%d" % [_sector,_slot]
+				var name_:String = "%s %d 号" % [SECTOR_NAMES.get(_sector,"炮位"),_slot+1]
+				seat = "%s  /  耐久 %.0f" % [name_,_turret_health.get(key,0.0)]
+				if affected.has(name_): affected.remove_at(affected.find(name_)); affected.insert(0,name_)
+			_sector_readout.present(seat, sector_bearing, _local_contacts, affected)
 	_battle_status.text += _contacts
 
 ## Reject a lower-ranked notice without extending the current notice's lifetime.
@@ -600,7 +760,7 @@ func _apply_jam(key: String) -> void:
 		var joints: Array = $TrialAutoTurrets._joints(key)
 		var mount := joints[1] as Node3D
 		if mount != null:
-			_jam_cues[key] = preload("res://features/gameplay/interference_visual.gd").create(mount, 2.0)
+			_jam_cues[key] = preload("res://features/gameplay/interference_visual.gd").create(mount, 2.0, true)
 	var mount_name := "主炮"
 	if key != "main":
 		var parts := key.split("_")
@@ -680,6 +840,7 @@ func _start_trial_battle() -> void:
 	for key in _turret_health:
 		var cfg: Dictionary = {} if key == "main" else loadout_bridge.config(key)
 		_turret_health[key] = trial_main_hp if key == "main" else float(cfg.get("hp", trial_sub_hp))
+	_sync_wreck_visuals()
 	_update_battle_status()
 	$TrialAutoTurrets.cooldowns.clear()
 	_battle_state = "active"
@@ -828,6 +989,7 @@ func _abort_wave_spawn() -> void:
 func _wave_shield_impact(remaining: float, broken: bool, source: String, id: int, generation: int) -> void:
 	if not _wave_active() or generation != _generation or not _alive.has(id):
 		return
+	if _uses_voyage() and not broken and not source.is_empty(): return
 	var actor := "自动炮" if not source.is_empty() else "手动炮"
 	_combat_notice(actor + ("击破重甲护盾！" if broken else "命中重甲护盾！剩余 %.0f" % remaining), NoticeRank.SHIELD_BREAK if broken else NoticeRank.ROUTINE, 1.5)
 
@@ -837,26 +999,27 @@ func _wave_enemy_damaged(hp: float, destroyed: bool, source: String, id: int, ge
 	if destroyed:
 		_alive.erase(id)
 	_destroyed_count += 1 if destroyed else 0
-	_combat_notice(("自动炮" if not source.is_empty() else "手动炮") + ("击毁！" if destroyed else "命中！目标剩余 %.0f" % hp), NoticeRank.ROUTINE, 1.5)
+	if not _uses_voyage() or destroyed or source.is_empty():
+		_combat_notice(("自动炮" if not source.is_empty() else "手动炮") + ("击毁！" if destroyed else "命中！目标剩余 %.0f" % hp), NoticeRank.ROUTINE, 1.5)
 	if destroyed and _alive.is_empty():
 		_finish_trial_wave()
 
 func _describe_wave_rewards(upgrade: String, unlocked: Array) -> String:
 	var lines := PackedStringArray()
 	if not upgrade.is_empty():
-		var note := "自动生效" if progression.main_variant == "standard" else "切回标准主炮时生效"
-		lines.append("已强化：%s（%s）" % [upgrade, note])
+		var note := "已生效" if progression.main_variant == "standard" else "切回标准主炮时生效"
+		lines.append("%s：%s" % [note, upgrade])
 	for reward in unlocked:
 		var id := str(reward.id)
 		if reward.kind == "main_variant":
-			lines.append("主炮入库：%s（未自动换装；B 选择主炮）" % progression.main_variants[id].display_name)
+			lines.append("已入库，未装配：%s（B 选择主炮）" % progression.main_variants[id].display_name)
 		elif reward.kind == "variant":
 			var info: Dictionary = progression.variant_info(id)
-			lines.append("新型号：%s（B 改装）" % str(info.display_name).trim_suffix("（试验）"))
+			lines.append("已入库，未装配：%s（B 可换装）" % str(info.display_name).trim_suffix("（试验）"))
 		elif reward.kind == "slot":
 			var slot: Dictionary = progression.slot_info(id)
 			lines.append("新炮位：%s 2 号（空槽）" % SECTOR_NAMES[slot.sector])
-	return "　·　".join(lines)
+	return "\n".join(lines)
 
 func _finish_trial_wave() -> void:
 	if not _wave_active() or not _alive.is_empty():
@@ -889,6 +1052,8 @@ func _apply_enemy_damage(key: String, amount: float) -> void:
 	if _wave_active() and before > 0 and amount >= before and _starting_mounts.has(key) and not str(_starting_mounts[key].model).is_empty():
 		_disabled_order.append(_starting_mounts[key].name)
 	super._apply_enemy_damage(key, amount)
+	if before > 0.0 and float(_turret_health.get(key, before)) <= 0.0:
+		_sync_wreck_visuals()
 	# The final hit enters defeat synchronously; sound its loss after the phase clears old voices.
 	if bridge_audio and before > 0.0 and float(_turret_health.get(key, 0.0)) <= 0.0:
 		bridge_audio.warn_mount(key, true)
@@ -926,11 +1091,32 @@ func _end_trial_battle(result: String) -> void:
 			for first in range(0, _disabled_order.size(), 3):
 				var row: String = " → ".join(_disabled_order.slice(first, first + 3))
 				recap += "\n" + row + (" →" if first + 3 < _disabled_order.size() else "")
-		_battle_result.text = "货运航程中断　/　第 %d 波\n%s\n已通过 %d 段　·　本波击毁 %d 架\nR　重新启航" % [_wave_index, recap, progression.crisis_cleared, _destroyed_count]
+		_battle_result.text = "货运航程中断　/　第 %d 波\n%s\n已通过 %d 段　·　本波击毁 %d 架\nR　重开航程，返回出发单" % [_wave_index, recap, progression.crisis_cleared, _destroyed_count]
 	_clear_shots()
 	_remove_enemies()
 
 func _input(event: InputEvent) -> void:
+	if voyage_phase == "docked" and dock_console and dock_console.visible:
+		# The HUD receives mouse/Tab/Enter through GUI dispatch, never through combat.
+		if event is InputEventKey and event.keycode == KEY_SPACE:
+			var fresh:bool = event.pressed and not _space_held and not event.echo
+			_space_held = event.pressed
+			if fresh and dock_console.page == "berth" and not dock_console.busy: _start_trial_battle()
+			get_viewport().set_input_as_handled()
+		elif event is InputEventKey and event.pressed and not event.echo:
+			if bridge_audio and bridge_audio.handle_key(event): get_viewport().set_input_as_handled()
+			elif event.keycode == KEY_F8 and not dock_console.busy:
+				if _save_berth(): get_tree().quit()
+				get_viewport().set_input_as_handled()
+			elif event.keycode in [KEY_B, KEY_ESCAPE]:
+				if not dock_console.busy:
+					if event.keycode == KEY_ESCAPE: dock_console.overview()
+					else: dock_console.open_rack()
+				get_viewport().set_input_as_handled()
+		return
+	if _checkpoint_key(event):
+		get_viewport().set_input_as_handled()
+		return
 	if bridge_audio and bridge_audio.handle_key(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -943,6 +1129,13 @@ func _input(event: InputEvent) -> void:
 				if _voyage_timer >= 0.0: _advance_transit()
 				elif _battle_state == "preparing": _start_trial_battle()
 			return
+	if (_voyage_timer >= 0.0 or voyage_phase == "docked") and not _refit.visible and event is InputEventMouseMotion and not _ui_mode and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# Look around without acquiring or aiming a mount while the ship is resting.
+		_yaw -= event.relative.x * MOUSE_SENSITIVITY
+		_pitch = clampf(_pitch - event.relative.y * MOUSE_SENSITIVITY, deg_to_rad(-85.0), deg_to_rad(85.0))
+		_apply_rotation()
+		get_viewport().set_input_as_handled()
+		return
 	if _voyage_timer >= 0.0:
 		get_viewport().set_input_as_handled()
 		return
@@ -1004,6 +1197,7 @@ func _restart_playable() -> void:
 	for key in _turret_health:
 		var cfg: Dictionary = {} if key == "main" else loadout_bridge.config(key)
 		_turret_health[key] = trial_main_hp if key == "main" else float(cfg.get("hp", trial_sub_hp))
+	_sync_wreck_visuals()
 	_update_battle_status()
 	_sector = ""
 	_set_ui_mode(false)

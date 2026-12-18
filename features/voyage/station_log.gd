@@ -40,11 +40,18 @@ static func describe(rows: Dictionary) -> String:
 	return "\n".join(lines)
 
 static func technician_line(rows: Dictionary) -> String:
-	for state in ["lost", "damaged"]:
-		for row: Dictionary in rows.values():
-			if row.status == state:
-				return ("%s的炮组已经停摆。" if state == "lost" else "%s的炮架有损伤。") % row.name
-	return "各门在装炮的结构都完好。"
+	var count := 0
+	var example: Dictionary = {}
+	for row: Dictionary in rows.values():
+		if row.status not in ["lost", "damaged"]: continue
+		count += 1
+		if example.is_empty() or (row.status == "lost" and example.status != "lost"):
+			example = row
+	if count == 0: return "炮组都完好，这趟无需维修。"
+	var arrival := ("%s送来时已经停摆" if example.status == "lost" else "%s的炮架送来时有损伤") % example.name
+	if count == 1: return arrival + "，已经修好了。"
+	var spoken := ["", "一", "两", "三", "四", "五", "六", "七"]
+	return arrival + "。这趟要修的%s门炮，都修好了。" % (spoken[count] if count < spoken.size() else str(count))
 
 static func forecast(wave: Dictionary) -> String:
 	if wave.is_empty(): return "未能确认下段接触。"

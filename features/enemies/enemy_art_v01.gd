@@ -69,6 +69,20 @@ static func build(kind: String) -> Node3D:
 		port.add_child(socket)
 	return pivot
 
+## Actual carrier release only. Material and tween belong to this child, not
+## the shared GLB or the mother; destroying either does not affect its sibling.
+static func show_drone_release(visual: Node3D) -> void:
+	var art := visual.get_node("ArtV01") as Node3D
+	var hull := art as MeshInstance3D
+	if hull == null: hull = art.find_children("*", "MeshInstance3D", true, false).front() as MeshInstance3D
+	var light := ShaderMaterial.new()
+	light.shader = preload("res://features/enemies/drone_departure.gdshader")
+	hull.material_overlay = light
+	var fade := hull.create_tween()
+	fade.tween_interval(0.70)
+	fade.tween_method(func(value: float): light.set_shader_parameter("intensity", value), 1.0, 0.0, 0.55)
+	fade.tween_callback(hull.set_material_overlay.bind(null))
+
 static func _marker(parent: Node3D, label: String, at: Vector3) -> Marker3D:
 	var marker := Marker3D.new()
 	marker.name = label

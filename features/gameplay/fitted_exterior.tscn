@@ -1,0 +1,402 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art_v01/models/player_hull.glb" id="shell"]
+
+[node name="FittedExterior" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("shell")]
+position = Vector3(-0.05,-2.57,1.05)
+scale = Vector3(2.365,2.365,2.365)
+
+[node name="舰壳 · 楔形蓝首与双折舷线" parent="Model/player_hull/01 · 龙骨与舰壳 · 组控"]
+layers = 131072
+
+[node name="右舷折板 1" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="右舷折板 2" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="右舷折板 3" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="右舷折板 4" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="右舷折板 5" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="左舷折板 1" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="左舷折板 2" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="左舷折板 3" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="左舷折板 4" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="左舷折板 5" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="甲板 · 嵌接蒙皮 1" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="甲板 · 嵌接蒙皮 2" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="甲板 · 嵌接蒙皮 3" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="甲板 · 嵌接蒙皮 4" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="甲板 · 嵌接蒙皮 5" parent="Model/player_hull/02 · 前甲板与装甲 · 组控"]
+layers = 131072
+
+[node name="右窗 · 弧顶包边" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="右端窗柱" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="右端窗柱_001" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="左窗 · 弧顶包边" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="左端窗柱" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="左端窗柱_001" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="座舱 · 主屏" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 0
+
+[node name="座舱 · 座垫" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 0
+
+[node name="座舱 · 操作台" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 0
+
+[node name="座舱 · 椅背" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 0
+
+[node name="舰桥 · 连续烟蓝风挡" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="风挡横框" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="风挡横框_001" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="驾驶室 · 环形压座" parent="Model/player_hull/03 · 驾驶舱 · 组控"]
+layers = 131072
+
+[node name="右舷 · 斜百叶 1" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 斜百叶 2" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 斜百叶 3" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 斜百叶 4" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 斜百叶 5" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 斜百叶 6" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 服务盖" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 百叶框" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右舷 · 风口凹槽" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="后甲板 · 暗色压线" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="后甲板 · 暗色压线_001" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="后甲板 · 齐平检修盖" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="后甲板 · 齐平检修盖_001" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="后舱 · 蓝色收肩与银顶连续壳" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 斜百叶 1" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 斜百叶 2" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 斜百叶 3" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 斜百叶 4" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 斜百叶 5" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 斜百叶 6" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 服务盖" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 百叶框" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="左舷 · 风口凹槽" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_001" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_002" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_003" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_004" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_005" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_006" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="检修盖埋钉_007" parent="Model/player_hull/04 · 后部上层建筑 · 组控"]
+layers = 131072
+
+[node name="右前 · 封板" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.522686, -1.205075)
+
+[node name="右前 · 暗边" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.425687, -1.205075)
+
+[node name="右前 · 法兰" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.471187, -1.205075)
+
+[node name="右前 · 盘钉" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(3.192841, 1.516186, -1.205075)
+
+[node name="右前 · 盘钉_001" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(3.075976, 1.516186, -1.48721)
+
+[node name="右前 · 盘钉_002" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.516186, -1.604074)
+
+[node name="右前 · 盘钉_003" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.511705, 1.516186, -1.48721)
+
+[node name="右前 · 盘钉_004" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.394841, 1.516186, -1.205075)
+
+[node name="右前 · 盘钉_005" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.511705, 1.516186, -0.922939)
+
+[node name="右前 · 盘钉_006" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.516186, -0.806075)
+
+[node name="右前 · 盘钉_007" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(3.075976, 1.516186, -0.922939)
+
+[node name="右前平台 · 嵌入托肩" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.313841, 0.915186, -1.205075)
+
+[node name="右前平台 · 白色八角承台" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.127685, -1.205075)
+
+[node name="右后 · 封板" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.79384, 1.522686, -4.511594)
+
+[node name="右后 · 暗边" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.79384, 1.425687, -4.511595)
+
+[node name="右后 · 法兰" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.79384, 1.471187, -4.511595)
+
+[node name="右后 · 盘钉" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(3.19284, 1.516186, -4.511595)
+
+[node name="右后 · 盘钉_001" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(3.075976, 1.516186, -4.793731)
+
+[node name="右后 · 盘钉_002" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.79384, 1.516186, -4.910594)
+
+[node name="右后 · 盘钉_003" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.511705, 1.516186, -4.793731)
+
+[node name="右后 · 盘钉_004" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.39484, 1.516186, -4.511595)
+
+[node name="右后 · 盘钉_005" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.511705, 1.516186, -4.229459)
+
+[node name="右后 · 盘钉_006" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.79384, 1.516186, -4.112595)
+
+[node name="右后 · 盘钉_007" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(3.075976, 1.516186, -4.229459)
+
+[node name="右后平台 · 嵌入托肩" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.31384, 0.915186, -4.511594)
+
+[node name="右后平台 · 白色八角承台" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(2.793841, 1.127685, -4.511595)
+
+[node name="左前 · 封板" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049831, 1.50173, -1.205074)
+
+[node name="左前 · 暗边" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049831, 1.404731, -1.205074)
+
+[node name="左前 · 法兰" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049831, 1.450231, -1.205074)
+
+[node name="左前 · 盘钉" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.650832, 1.49523, -1.205074)
+
+[node name="左前 · 盘钉_001" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.767696, 1.49523, -1.487209)
+
+[node name="左前 · 盘钉_002" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049831, 1.49523, -1.604074)
+
+[node name="左前 · 盘钉_003" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.331967, 1.49523, -1.487209)
+
+[node name="左前 · 盘钉_004" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.448832, 1.49523, -1.205074)
+
+[node name="左前 · 盘钉_005" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.331967, 1.49523, -0.922938)
+
+[node name="左前 · 盘钉_006" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049831, 1.49523, -0.806074)
+
+[node name="左前 · 盘钉_007" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.767696, 1.49523, -0.922938)
+
+[node name="左前平台 · 嵌入托肩" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.569832, 0.89423, -1.205074)
+
+[node name="左前平台 · 白色八角承台" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049832, 1.10673, -1.205074)
+
+[node name="左后 · 封板" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049831, 1.50173, -4.460498)
+
+[node name="左后 · 暗边" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049832, 1.404731, -4.460499)
+
+[node name="左后 · 法兰" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049832, 1.450231, -4.460499)
+
+[node name="左后 · 盘钉" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.650832, 1.49523, -4.460499)
+
+[node name="左后 · 盘钉_001" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.767697, 1.49523, -4.742635)
+
+[node name="左后 · 盘钉_002" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049832, 1.49523, -4.859498)
+
+[node name="左后 · 盘钉_003" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.331968, 1.49523, -4.742635)
+
+[node name="左后 · 盘钉_004" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.448832, 1.49523, -4.460499)
+
+[node name="左后 · 盘钉_005" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.331968, 1.49523, -4.178363)
+
+[node name="左后 · 盘钉_006" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049832, 1.49523, -4.061499)
+
+[node name="左后 · 盘钉_007" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.767697, 1.49523, -4.178363)
+
+[node name="左后平台 · 嵌入托肩" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-2.569832, 0.89423, -4.460498)
+
+[node name="左后平台 · 白色八角承台" parent="Model/player_hull/05 · 左右炮位平台 · 组控"]
+layers = 131072
+position = Vector3(-3.049833, 1.10673, -4.460499)
+
+[editable path="Model"]

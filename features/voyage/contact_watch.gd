@@ -9,7 +9,7 @@ static func bearing(offset: Vector3) -> String:
 	if absf(offset.x) > absf(offset.z): return "左舷" if offset.x < 0 else "右舷"
 	return "舰首" if offset.z < 0 else "舰尾"
 
-static func describe(ship: Node3D, enemies: Node, live: Dictionary, tactical: bool) -> String:
+static func scan(ship: Node3D, enemies: Node, live: Dictionary, tactical: bool) -> Dictionary:
 	var by_side := {}
 	var noteworthy := tactical
 	var open_bays := {}
@@ -23,19 +23,24 @@ static func describe(ship: Node3D, enemies: Node, live: Dictionary, tactical: bo
 		if kind == "drone_carrier" and enemy.bay_is_opening(): open_bays[side] = true
 		if not by_side.has(side): by_side[side] = {}
 		by_side[side][kind] = true
-	if not noteworthy: return ""
+	var summaries: Dictionary = {}
 	var rows := PackedStringArray()
 	for side in BEARINGS:
 		if not by_side.has(side): continue
 		if open_bays.has(side):
 			# Reserve this short row for the live action; the sidebar cannot fit
 			# a long action plus two names. The suffix preserves mixed-contact info.
-			rows.append("%s　母机正在开舱%s" % [side, " · 混编" if by_side[side].size() > 1 else ""])
+			summaries[side] = "母机正在开舱%s" % (" · 混编" if by_side[side].size() > 1 else "")
+			rows.append("%s　%s" % [side,summaries[side]])
 			continue
 		var kinds := PackedStringArray()
 		for kind in TYPES:
 			if by_side[side].has(kind): kinds.append(TYPES[kind])
 		# A compact monitor index, not a duplicate enemy roster. Flag omitted types explicitly.
 		var brief := "、".join(kinds.slice(0, 2)) + ("等" if kinds.size() > 2 else "")
+		summaries[side] = brief
 		rows.append("%s　%s" % [side, brief])
-	return "" if rows.is_empty() else "\n\n当前接触\n" + "\n".join(rows)
+	return {"sides": summaries, "overview": "" if rows.is_empty() or not noteworthy else "\n\n当前接触\n" + "\n".join(rows)}
+
+static func describe(ship: Node3D, enemies: Node, live: Dictionary, tactical: bool) -> String:
+	return scan(ship,enemies,live,tactical).overview

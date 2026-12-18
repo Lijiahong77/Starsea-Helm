@@ -1,6 +1,6 @@
 extends RefCounted
 ## Whitebox signal disruption: two bright, collision-free rings around the enemy.
-static func create(enemy: Node3D, radius: float) -> Node3D:
+static func create(enemy: Node3D, radius: float, on_ship_mount := false) -> Node3D:
 	var cue := Node3D.new()
 	cue.name = "InterferenceVisual"
 	var material := StandardMaterial3D.new()
@@ -14,6 +14,10 @@ static func create(enemy: Node3D, radius: float) -> Node3D:
 	ring.rings = 32
 	ring.ring_segments = 6
 	ring.material = material
+	if on_ship_mount:
+		var mount_material := ShaderMaterial.new()
+		mount_material.shader = preload("res://features/gameplay/mount_jam.gdshader")
+		ring.material = mount_material
 	for angle in [0.0, PI / 2.0]:
 		var mesh := MeshInstance3D.new()
 		mesh.mesh = ring

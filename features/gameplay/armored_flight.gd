@@ -5,7 +5,8 @@ signal shield_impact(remaining: float, broken: bool, source: String)
 @export var shield_max := 60.0
 var shield_hp := 0.0
 var shield_visual: MeshInstance3D
-var shield_material: StandardMaterial3D
+var shield_material: ShaderMaterial
+var _direct_normal := Vector3.ZERO
 var shield_tween: Tween
 
 ## Seconds holding aim between short lateral moves. Getting hit may start one earlier.
@@ -57,10 +58,8 @@ func _create_shield_visual() -> void:
 	shield_visual.mesh = sphere
 	# Approximate imported armored silhouette (about 10.5 x 4.84 x 19.33 m).
 	shield_visual.scale = Vector3(0.84, 0.48, 1.4)
-	shield_material = StandardMaterial3D.new()
-	shield_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	shield_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	shield_material.albedo_color = Color(0.15, 0.8, 1.0, 0.16)
+	shield_material = ShaderMaterial.new()
+	shield_material.shader = preload("res://features/gameplay/shield_response.gdshader")
 	shield_visual.material_override = shield_material
 	visual.add_child(shield_visual)
 
@@ -119,17 +118,24 @@ func _apply_shielded_damage(amount: float, source: String, hull_multiplier: floa
 	if absorbed_shield and hp > 0.0:
 		shield_impact.emit(shield_hp, shield_hp <= 0.0, source)
 
+## Direct sweep supplied an actual point. Splash-only damage must not reuse it.
+func note_shield_contact(point: Vector3) -> void:
+	_direct_normal = shield_visual.to_local(point).normalized()
+
 func _shield_feedback(broken: bool) -> void:
 	if not is_instance_valid(shield_visual):
 		return
 	if is_instance_valid(shield_tween):
 		shield_tween.kill()
-	shield_material.albedo_color = Color(0.65, 0.98, 1.0, 0.65 if broken else 0.45)
+	shield_material.set_shader_parameter("source_dir", _direct_normal)
+	_direct_normal = Vector3.ZERO
+	shield_material.set_shader_parameter("broken", broken)
 	shield_tween = create_tween()
 	if broken:
 		shield_tween.set_parallel(true)
-		shield_tween.tween_property(shield_visual, "scale", shield_visual.scale * 1.2, 0.28)
-		shield_tween.tween_property(shield_material, "albedo_color:a", 0.0, 0.28)
+		shield_tween.tween_property(shield_visual, "scale", shield_visual.scale * 1.22, 0.36)
+		shield_tween.tween_method(func(x:float): shield_material.set_shader_parameter("collapse",x),0.0,1.0,0.36)
 		shield_tween.chain().tween_callback(shield_visual.queue_free)
 	else:
-		shield_tween.tween_property(shield_material, "albedo_color:a", 0.16, 0.2)
+		shield_material.set_shader_parameter("pulse",0.0)
+		shield_tween.tween_method(func(x:float): shield_material.set_shader_parameter("pulse",x),0.0,1.0,0.30)

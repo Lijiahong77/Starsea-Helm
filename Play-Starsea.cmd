@@ -1,14 +1,10 @@
 @echo off
 setlocal
-set "ENGINE=%GODOT_BIN%"
-if not defined ENGINE for %%G in (godot.exe) do set "ENGINE=%%~$PATH:G"
-if not exist "%ENGINE%" (
-  echo Install Godot 4.7, then import project.godot and press F5.
-  echo Alternatively set GODOT_BIN to the full path of the Godot executable.
-  pause
-  exit /b 1
-)
-"%ENGINE%" --headless --editor --import --path "%~dp0."
-if errorlevel 1 exit /b 1
-"%ENGINE%" --path "%~dp0." %*
+rem Prefer the project beside this file. The fallback works for a downloaded desktop card on this PC.
+set "GAME=%~dp0."
+if not exist "%GAME%\project.godot" set "GAME=D:\GameProject\Starsea Helm Player Art v01 Integration"
+set "ENGINE=%USERPROFILE%\Desktop\Godot_v4.7-stable_win64.exe\Godot_v4.7-stable_win64.exe"
+if not exist "%GAME%\project.godot" (echo Cannot find the Starsea playtest project. & pause & exit /b 1)
+if not exist "%ENGINE%" (echo Open project.godot with Godot 4.7 and press F5. & pause & exit /b 1)
+"%ENGINE%" --path "%GAME%" %*
 exit /b %errorlevel%

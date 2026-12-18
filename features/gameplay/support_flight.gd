@@ -22,12 +22,7 @@ func _ready() -> void:
 	super._ready()
 	if support_kind != "drone_carrier": return
 	# Lights sit on the delivered leaves, not on the spawn marker in front of them.
-	var strip := BoxMesh.new()
-	strip.size = Vector3(0.12, 0.78, 0.1)
-	var light := StandardMaterial3D.new()
-	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	light.albedo_color = Color(1.0, 0.76, 0.20)
-	strip.material = light
+	var frame := _door_light_mesh()
 	for side in ["L", "R"]:
 		var port := visual.find_child("Drone_Release_" + side, true, false)
 		if port == null: continue
@@ -40,12 +35,38 @@ func _ready() -> void:
 			_bay_leaves.append(leaf)
 			_closed_positions.append(visual.to_local(leaf.global_position))
 			var lamp := MeshInstance3D.new()
-			lamp.mesh = strip
+			lamp.mesh = frame
+			lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			lamp.visible = false
 			visual.add_child(lamp)
 			lamp.position = _closed_positions.back() + Vector3(0, 0, 0.82)
+			if lip == 1: lamp.rotation.z = PI
 			lamp.reparent(leaf, true)
 			_bay_lamps.append(lamp)
+
+## A pair of squared brackets reads as an opening in silhouette. Each half rides
+## its physical door. One mesh per half; no billboard, glow pass or HUD marker.
+func _door_light_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lamp := StandardMaterial3D.new()
+	lamp.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lamp.cull_mode = BaseMaterial3D.CULL_DISABLED
+	lamp.vertex_color_use_as_albedo = true
+	st.set_material(lamp)
+	# Dark surround separates the warm guide from both steel and nearby gunfire.
+	for inset in [false, true]:
+		var w := 0.34 if inset else 0.52
+		var h := 1.00 if inset else 1.14
+		var x := -0.43 if inset else -0.52
+		var end := 0.56 if inset else 0.66
+		var z := 0.025 if inset else 0.0
+		for rect in [Rect2(x,-h,w,2*h), Rect2(x+w,h-w,end-x-w,w), Rect2(x+w,-h,end-x-w,w)]:
+			for uv in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
+				var v:Vector2=rect.position+uv*rect.size
+				st.set_color(Color(1.0,0.78,0.28) if inset else Color(0.055,0.075,0.09))
+				st.add_vertex(Vector3(v.x,v.y,z))
+	return st.commit()
 
 func bay_ready() -> bool:
 	return _bay_elapsed >= bay_seconds and bay_is_opening()

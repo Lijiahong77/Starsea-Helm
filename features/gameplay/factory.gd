@@ -122,6 +122,7 @@ func _on_support_attack(enemy: Node3D) -> void:
 		if drone == null: return
 		drone.visual.global_basis = marker.global_basis.orthonormalized()
 		drone._heading = drone.visual.global_basis.z.normalized()
+		ART_V01.show_drone_release(drone.visual)
 		enemy.launched += 1
 		drone_spawned.emit(drone)
 		return
@@ -138,6 +139,7 @@ func _on_support_attack(enemy: Node3D) -> void:
 	shot.direction = forward
 	shot.speed = float(support_trial.jammer_projectile_speed)
 	shot.hit_radius = float(support_trial.jammer_projectile_radius)
+	shot.is_jammer = true
 	shot.damage = 0.0
 	shot.hit.connect(_on_jammer_hit)
 	add_child(shot)

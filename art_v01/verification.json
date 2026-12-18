@@ -1,0 +1,74 @@
+{
+  "player_bridge_interior": {
+    "nodes": 577,
+    "meshes": 570,
+    "dims_xyz": [
+      6.2,
+      8.3752,
+      3.6859
+    ],
+    "trial": 114,
+    "screen_samples": 36,
+    "glass": [
+      [
+        "前窗 · 无色隔层",
+        "BLEND",
+        [
+          0.23999999463558197,
+          0.38999998569488525,
+          0.4399999976158142,
+          0.04500000178813934
+        ]
+      ]
+    ],
+    "cameras": [
+      {
+        "name": "Camera_Bridge_Level",
+        "perspective": {
+          "aspectRatio": 1.7777777777777777,
+          "yfov": 1.024778962135315,
+          "zfar": 250,
+          "znear": 0.03500000014901161
+        },
+        "type": "perspective"
+      },
+      {
+        "name": "Camera_Bridge_LookUp",
+        "perspective": {
+          "aspectRatio": 1.7777777777777777,
+          "yfov": 1.024778962135315,
+          "zfar": 250,
+          "znear": 0.03500000014901161
+        },
+        "type": "perspective"
+      }
+    ]
+  },
+  "player_hull": {
+    "nodes": 119,
+    "meshes": 113,
+    "dims_xyz": [
+      6.84,
+      15.22,
+      3.01
+    ]
+  },
+  "player_bow_visual": {
+    "nodes": 8,
+    "meshes": 6,
+    "dims_xyz": [
+      0.9993,
+      3.3081,
+      0.81
+    ]
+  },
+  "player_top_visual": {
+    "nodes": 8,
+    "meshes": 6,
+    "dims_xyz": [
+      0.6792,
+      1.834,
+      0.5508
+    ]
+  }
+}

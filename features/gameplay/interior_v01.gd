@@ -1,7 +1,8 @@
 extends "res://features/gameplay/playable.gd"
 ## Only the voyage uses this presentation. The F2 arena replaces this root script
 ## with its own playable.gd subclass and keeps the original whitebox + rear feed.
-const INTERIOR := preload("res://art_v01/models/player_bridge_interior.glb")
+@onready var cabin: Node3D = $BridgeInterior
+@onready var bridge_eye: Node3D = cabin.find_child("Bridge_Eye", true, false)
 const CABIN_LAYER := 19
 const EXTERIOR_LAYER := 18
 const STATIONS := {
@@ -14,14 +15,13 @@ const STATIONS := {
 var _displays := {}
 var _pick_meshes := {}
 
+func _apply_preview_colors(node: Node) -> void:
+	# The base whitebox palette must not replace imported art materials.
+	if not node.is_in_group("authored_turret") and not node.is_in_group("authored_exterior"):
+		super._apply_preview_colors(node)
+
 func _setup_live_feeds() -> void:
-	var cabin := INTERIOR.instantiate() as Node3D
-	cabin.name = "BridgeInterior"
-	add_child(cabin)
-	# Align the entire art package. Neither the cameras nor individual cases move.
-	var eye := cabin.find_child("Bridge_Eye", true, false) as Node3D
-	var playing_eye: Vector3 = VIEWS[0][1] + Vector3.UP * bridge_camera_raise
-	cabin.global_position += playing_eye - eye.global_position
+	# The saved cabin transform is authoritative; do not realign it on startup.
 	camera.make_current()
 	for piece: MeshInstance3D in cabin.find_children("*", "MeshInstance3D", true, false):
 		piece.layers = 1 << (CABIN_LAYER - 1)
@@ -30,7 +30,7 @@ func _setup_live_feeds() -> void:
 	for piece: MeshInstance3D in $Ship.find_children("*", "MeshInstance3D", true, false):
 		var part := String(piece.name)
 		if part.begins_with("Bridge_") or part.begins_with("Canopy_") or part.begins_with("Seat_") or part.begins_with("Console_") or part.begins_with("Monitor_") or part.begins_with("Screen_") or part.begins_with("Legend_") or part.begins_with("Hull_") or part.begins_with("Axis_") or "Shoulder" in part or "Sponson" in part or "Reserve" in part:
-			piece.layers = 1 << (EXTERIOR_LAYER - 1)
+			piece.layers = 0 # Keep legacy controls, not their second hull/cabin draw.
 		if part.begins_with("Legend_"):
 			piece.hide() # As in the legacy runtime, not on the imported art.
 	# Same four SubViewports/scheduler. FORE 02 is a real forward signal here;
@@ -56,6 +56,8 @@ func _setup_live_feeds() -> void:
 
 func _set_view(index: int) -> void:
 	super._set_view(index)
+	if index == 0:
+		camera.global_position = bridge_eye.global_position
 	camera.set_cull_mask_value(CABIN_LAYER, index == 0)
 	camera.set_cull_mask_value(EXTERIOR_LAYER, index != 0)
 

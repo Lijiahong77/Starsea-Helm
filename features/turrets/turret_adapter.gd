@@ -5,6 +5,8 @@ const IDS := ["point_defense", "rapid", "heavy", "spread", "anti_air", "anti_arm
 const SKIN = preload("res://features/turrets/v01_rig.gd")
 
 var model_id := ""
+# Keep the authored default off-tree while a different model occupies this socket.
+var _authored := {}
 var original_base: Node3D
 var original_yaw: Node3D
 var original_pitch: Node3D
@@ -33,22 +35,38 @@ func bind_slot(ship: Node, sector: String, slot: int) -> bool:
 	original_pitch = pitch
 	original_muzzle = muzzle
 	base.add_child(self)
+	var saved := base.get_node_or_null("DefaultPointDefense") as Node3D
+	if saved:
+		var turn := saved.get_node("point_defense_Yaw") as Node3D
+		var tilt := turn.get_node("point_defense_Pitch") as Node3D
+		var tip := tilt.get_node("point_defense_Muzzle") as Node3D
+		var ends: Array[Node3D] = [tip]
+		var data: Dictionary = SKIN.TYPES.point_defense
+		# The scene stores the GLB in its fitted pose. Keep those world poses when
+		# attaching its existing mesh objects to the existing authored drivers.
+		for piece in saved.get_children():
+			if not piece is MeshInstance3D or SKIN.matches(piece.name, data.fixed): continue
+			piece.reparent(turn if SKIN.matches(piece.name, data.yaw) else tilt, true)
+		_authored = {"model": saved, "yaw": turn, "pitch": tilt, "muzzles": ends}
+		base.remove_child(saved)
 	return true
 
 func install(id: String) -> bool:
 	if original_base == null or not id in IDS:
 		return false
 	# Build off-tree: an incomplete import can never replace the current gun.
-	var next := SKIN.build(id)
+	if model != null and model_id == id: return true
+	var use_authored := id == "point_defense" and not _authored.is_empty()
+	var next := _authored if use_authored else SKIN.build(id)
 	if next.is_empty(): return false
 	if model != null:
 		remove_child(model)
-		model.queue_free()
+		if model != _authored.get("model"): model.queue_free()
 	else:
 		_hide_original_meshes(original_base)
 	model = next.model
 	# The imported shoe starts at its sole. Seat it on the old base underside.
-	if original_base is MeshInstance3D:
+	if not use_authored and original_base is MeshInstance3D:
 		model.position.y += (original_base as MeshInstance3D).get_aabb().position.y
 	model_id = id
 	yaw_joint = next.yaw
@@ -75,12 +93,12 @@ func uninstall() -> void:
 	_legacy_muzzle_overridden = false
 	if model != null:
 		remove_child(model)
-		model.queue_free()
+		if model != _authored.get("model"): model.queue_free()
 	model = null
 	model_id = ""
 	yaw_joint = null
 	pitch_joint = null
-	muzzles.clear()
+	muzzles = []
 	for entry in _hidden:
 		if is_instance_valid(entry.node):
 			entry.node.layers = entry.layers
@@ -88,6 +106,9 @@ func uninstall() -> void:
 
 func _exit_tree() -> void:
 	uninstall()
+	if not _authored.is_empty():
+		_authored.model.free()
+		_authored.clear()
 
 func sync_joints() -> void:
 	if model == null:

@@ -1,5 +1,6 @@
 extends Node3D
 ## 独立白盒弹丸：对测试敌机做线段-球命中，不连接正式战斗。
+const READOUT = preload("res://scripts/combat/round_readout.gd")
 @export var speed := 80.0
 @export var lifetime := 3.0
 @export var damage := 10.0
@@ -19,21 +20,13 @@ var eligible_target := Callable() # Optional alternate main mount range/arc cons
 var homing_target: Node3D
 var homing_turn_degrees_per_second := 0.0
 
+var visual_kind := "standard"
+var _body: MeshInstance3D
+
 func _ready() -> void:
-	var visual := MeshInstance3D.new()
-	var ball := SphereMesh.new()
-	ball.radius = 0.16
-	ball.height = 0.32
-	visual.mesh = ball
-	if homing_turn_degrees_per_second > 0.0:
-		visual.scale = Vector3(1.0, 1.0, 3.0)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color(1.0, 0.65, 0.15)
-	visual.material_override = material
-	add_child(visual)
 	if homing_turn_degrees_per_second > 0.0:
 		_orient_missile()
+	_body = READOUT.outgoing(self, direction, visual_kind)
 
 func _orient_missile() -> void:
 	var up := Vector3.UP if absf(direction.dot(Vector3.UP)) < 0.99 else Vector3.RIGHT
@@ -67,6 +60,7 @@ func _physics_process(delta: float) -> void:
 	var closest: Node3D = hit.get("enemy")
 	if closest != null:
 		global_position = hit.point
+		if damage > 0.0: READOUT.direct_contact(get_parent().get_parent(),closest,global_position)
 		if explosion_radius > 0.0:
 			_explode(closest)
 		else:
@@ -74,6 +68,7 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	global_position = finish
+	_body.moved(start, finish)
 	_age += delta
 	if _age >= lifetime:
 		queue_free()
@@ -145,13 +140,14 @@ func _show_explosion(point: Vector3) -> void:
 	sphere.radius = explosion_radius
 	sphere.height = explosion_radius * 2.0
 	flash.mesh = sphere
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.albedo_color = Color(1.0, 0.48, 0.08, 0.25)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://scripts/combat/blast_rim.gdshader")
 	flash.material_override = material
 	get_parent().get_parent().add_child(flash)
 	flash.global_position = point
+	flash.scale = Vector3.ONE * 0.15
+	var swell := flash.create_tween()
+	swell.tween_property(flash, "scale", Vector3.ONE, 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	var tween := flash.create_tween()
-	tween.tween_property(material, "albedo_color:a", 0.0, 0.22)
+	tween.tween_method(func(value: float): material.set_shader_parameter("strength", value), 1.0, 0.0, 0.22)
 	tween.tween_callback(flash.queue_free)

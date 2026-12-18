@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://d3nvp0ttoo0nv"]
 
 [ext_resource type="PackedScene" uid="uid://bc66flxq4yc72" path="res://scenes/whitebox_view.tscn" id="1"]
-[ext_resource type="Script" path="res://features/gameplay/interior_v01.gd" id="2"]
+[ext_resource type="Script" uid="uid://dekd1ngqti2j7" path="res://features/gameplay/interior_v01.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bk3h6itlbh1ax" path="res://art_v01/combat/turret_01_bow_main.glb" id="bow"]
+[ext_resource type="PackedScene" uid="uid://bjshvk3nn6ako" path="res://art_v01/models/player_bridge_interior.glb" id="cabin"]
+[ext_resource type="PackedScene" path="res://features/gameplay/fitted_exterior.tscn" id="fitted"]
+[ext_resource type="PackedScene" uid="uid://d3vk7shjhfumf" path="res://art_v01/combat/turret_02_point_defense.glb" id="flak"]
 
 [sub_resource type="StyleBoxFlat" id="CooldownTrack"]
 bg_color = Color(0.025, 0.06, 0.07, 0.45)
@@ -13,6 +17,8 @@ bg_color = Color(0.54, 0.92, 0.86, 0.62)
 
 [node name="PlayableIntegration" unique_id=1275742621 instance=ExtResource("1")]
 script = ExtResource("2")
+fore_feed_position = Vector3(0, 6, -8)
+fore_feed_pitch_degrees = -5.0
 camera_point_defense_height = 1.6
 camera_point_defense_back = 3.0
 camera_rapid_height = 1.7
@@ -31,6 +37,1243 @@ monitor_tilt_degrees = -5.0
 monitor_outer_spacing = 0.15
 monitor_inner_spacing = 0.045
 bridge_camera_raise = 0.1
+disengage_seconds = 4.2
+approach_seconds = 5.4
+jammer_variety_distance = 14.0
+
+[node name="Bridge_Aft_Bulkhead" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="3" unique_id=1649647399]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Floor" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="5" unique_id=1588127883]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Front_Sill" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="6" unique_id=200776783]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Plinth" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="7" unique_id=289351021]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Port_Cheek" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="8" unique_id=1935950956]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Port_Sill" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="9" unique_id=35159986]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Starboard_Cheek" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="10" unique_id=307922472]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Bridge_Starboard_Sill" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="11" unique_id=1551650579]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_Bow_Aft" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="12" unique_id=224649623]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_Bow_Crown" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="13" unique_id=162802661]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_Bow_Sill" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="14" unique_id=864721203]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_Bow_UpperForward" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="15" unique_id=1577811114]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_01" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="16" unique_id=328138967]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_02" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="17" unique_id=498795750]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_03" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="18" unique_id=1949716670]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_04" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="19" unique_id=1747313256]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_05" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="20" unique_id=629789690]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_06" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="21" unique_id=1720946858]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_07" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="22" unique_id=1294674930]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_L_Rail_08" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="23" unique_id=1098858558]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_01" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="24" unique_id=810844792]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_02" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="25" unique_id=1237844402]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_03" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="26" unique_id=1119117798]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_04" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="27" unique_id=1861838732]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_05" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="28" unique_id=970326201]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_06" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="29" unique_id=807216292]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_07" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="30" unique_id=584096848]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Canopy_R_Rail_08" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="31" unique_id=2145300879]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Console_Low" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="32" unique_id=952147397]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Dorsal_Base" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="33" unique_id=2021732704]
+layers = 0
+
+[node name="Dorsal_Carriage" parent="Ship/Dorsal_Base/Dorsal_Yaw" parent_id_path=PackedInt32Array(683883084, 1835512282) index="1" unique_id=1224054699]
+layers = 0
+
+[node name="Dorsal_Barrel" parent="Ship/Dorsal_Base/Dorsal_Yaw/Dorsal_Pitch" parent_id_path=PackedInt32Array(683883084, 2147227063) index="0" unique_id=418796769]
+layers = 0
+
+[node name="Dorsal_Body" parent="Ship/Dorsal_Base/Dorsal_Yaw/Dorsal_Pitch" parent_id_path=PackedInt32Array(683883084, 2147227063) index="1" unique_id=2081311672]
+layers = 0
+
+[node name="Dorsal_Pitch_Pin" parent="Ship/Dorsal_Base/Dorsal_Yaw/Dorsal_Pitch" parent_id_path=PackedInt32Array(683883084, 2147227063) index="2" unique_id=457558831]
+layers = 0
+
+[node name="Dorsal_Sleeve" parent="Ship/Dorsal_Base/Dorsal_Yaw/Dorsal_Pitch" parent_id_path=PackedInt32Array(683883084, 2147227063) index="3" unique_id=2089456672]
+layers = 0
+
+[node name="Dorsal_Yoke_L" parent="Ship/Dorsal_Base/Dorsal_Yaw" parent_id_path=PackedInt32Array(683883084, 1835512282) index="3" unique_id=1052427739]
+layers = 0
+
+[node name="Dorsal_Yoke_R" parent="Ship/Dorsal_Base/Dorsal_Yaw" parent_id_path=PackedInt32Array(683883084, 1835512282) index="4" unique_id=1418527683]
+layers = 0
+
+[node name="DefaultPointDefense" parent="Ship/Dorsal_Base" index="1" unique_id=504009270 groups=["authored_turret"] instance=ExtResource("flak")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20000005, 0)
+
+[node name="01 · 一体式窗座与软边垫" parent="Ship/Dorsal_Base/DefaultPointDefense" index="0" unique_id=1926433282]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.43449283, 1.3772249, -0.35069656)
+
+[node name="01 壳体 · 上下装甲之间的暗色芯体" parent="Ship/Dorsal_Base/DefaultPointDefense" index="1" unique_id=1043706411]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.0335307, 0.00600338)
+
+[node name="02 · 八角收尖窄框" parent="Ship/Dorsal_Base/DefaultPointDefense" index="2" unique_id=1370195927]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.46940303, 1.37851, -0.35151672)
+
+[node name="02 顶甲 · 连续暗色下翻边" parent="Ship/Dorsal_Base/DefaultPointDefense" index="3" unique_id=1034238858]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.4676347, 0.1116581)
+
+[node name="03 · 烟青观察玻璃" parent="Ship/Dorsal_Base/DefaultPointDefense" index="4" unique_id=884979962]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.46781313, 1.3797951, -0.35233688)
+
+[node name="03 顶甲 · 完整盾形冲压盖板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="5" unique_id=1979976159]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.4856653, 0.11648941)
+
+[node name="04 · 左前短遮檐" parent="Ship/Dorsal_Base/DefaultPointDefense" index="6" unique_id=336044747]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.42640543, 1.4358659, -0.3196268)
+
+[node name="05 · 窗端压条" parent="Ship/Dorsal_Base/DefaultPointDefense" index="7" unique_id=1103275600]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.5080558, 1.3819232, -0.18456936)
+
+[node name="上层 · 浮置转盘外观" parent="Ship/Dorsal_Base/DefaultPointDefense" index="8" unique_id=881766475]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0.3687501, 0)
+
+[node name="上座表面分瓣 00" parent="Ship/Dorsal_Base/DefaultPointDefense" index="9" unique_id=196320249]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.8093984, 0.3710003, 0.3352642)
+
+[node name="上座表面分瓣 01" parent="Ship/Dorsal_Base/DefaultPointDefense" index="10" unique_id=285281268]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.6194868, 0.3710003, 0.6194868)
+
+[node name="上座表面分瓣 02" parent="Ship/Dorsal_Base/DefaultPointDefense" index="11" unique_id=484785918]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.33526397, 0.3710003, 0.80939865)
+
+[node name="上座表面分瓣 03" parent="Ship/Dorsal_Base/DefaultPointDefense" index="12" unique_id=1083139373]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0.3710003, 0.87608624)
+
+[node name="上座表面分瓣 04" parent="Ship/Dorsal_Base/DefaultPointDefense" index="13" unique_id=177954266]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.33526373, 0.3710003, 0.80939865)
+
+[node name="上座表面分瓣 05" parent="Ship/Dorsal_Base/DefaultPointDefense" index="14" unique_id=832083490]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.6194866, 0.3710003, 0.6194868)
+
+[node name="上座表面分瓣 06" parent="Ship/Dorsal_Base/DefaultPointDefense" index="15" unique_id=234498646]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.8093984, 0.3710003, 0.3352642)
+
+[node name="上座表面分瓣 07" parent="Ship/Dorsal_Base/DefaultPointDefense" index="16" unique_id=1342857299]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.8760865, 0.3710003, 0)
+
+[node name="上座表面分瓣 08" parent="Ship/Dorsal_Base/DefaultPointDefense" index="17" unique_id=1147370990]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.8093983, 0.3710003, -0.3352642)
+
+[node name="上座表面分瓣 09" parent="Ship/Dorsal_Base/DefaultPointDefense" index="18" unique_id=579011847]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.6194868, 0.3710003, -0.6194868)
+
+[node name="上座表面分瓣 10" parent="Ship/Dorsal_Base/DefaultPointDefense" index="19" unique_id=1655843989]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.33526397, 0.3710003, -0.80939865)
+
+[node name="上座表面分瓣 11" parent="Ship/Dorsal_Base/DefaultPointDefense" index="20" unique_id=976744247]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0.3710003, -0.87608624)
+
+[node name="上座表面分瓣 12" parent="Ship/Dorsal_Base/DefaultPointDefense" index="21" unique_id=1629589398]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.33526373, 0.3710003, -0.80939865)
+
+[node name="上座表面分瓣 13" parent="Ship/Dorsal_Base/DefaultPointDefense" index="22" unique_id=1917053466]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.6194866, 0.3710003, -0.6194868)
+
+[node name="上座表面分瓣 14" parent="Ship/Dorsal_Base/DefaultPointDefense" index="23" unique_id=183863975]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.8093984, 0.3710003, -0.3352642)
+
+[node name="上座表面分瓣 15" parent="Ship/Dorsal_Base/DefaultPointDefense" index="24" unique_id=1083318868]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.8760865, 0.3710003, 0)
+
+[node name="单管 · 八角外形" parent="Ship/Dorsal_Base/DefaultPointDefense" index="43" unique_id=1928908768]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.4595098, -1.4758816)
+
+[node name="右中侧壳 · 独立封边面板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="44" unique_id=2139383858]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.5362613, 1.0727706, -0.10064125)
+
+[node name="右中板沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="45" unique_id=2065579273]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.54020286, 1.2417793, -0.23273277)
+
+[node name="右中板沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="46" unique_id=186756284]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.5783198, 1.1135154, 0.27434826)
+
+[node name="右中板沉窝 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="47" unique_id=570220360]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.54027605, 0.9960971, -0.29752827)
+
+[node name="右侧托 · 七边装甲" parent="Ship/Dorsal_Base/DefaultPointDefense" index="48" unique_id=507287868]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.53874993, 0.75651455, 0.041428566)
+
+[node name="右侧托 · 凸起银灰检修盖" parent="Ship/Dorsal_Base/DefaultPointDefense" index="49" unique_id=2008703231]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.59099984, 1.0623341, -0.03170204)
+
+[node name="右侧托 · 固定件 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="50" unique_id=180180342]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.6689999, 0.5100002, -0.39999962)
+
+[node name="右侧托 · 固定件 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="51" unique_id=33910712]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.66900015, 0.5100002, 0.3800001)
+
+[node name="右侧托 · 固定件 3" parent="Ship/Dorsal_Base/DefaultPointDefense" index="52" unique_id=676922687]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.66900015, 0.89000034, 0.22000027)
+
+[node name="右侧托 · 嵌板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="53" unique_id=1092681648]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.65900016, 0.7468147, 0.041428566)
+
+[node name="右侧托 · 检修盖黑色座圈" parent="Ship/Dorsal_Base/DefaultPointDefense" index="54" unique_id=1766217924]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.5910001, 1.0245004, -0.03164959)
+
+[node name="右前侧壳 · 独立封边面板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="55" unique_id=850797814]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.4323461, 1.1981511, -0.5650139)
+
+[node name="右前板沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="56" unique_id=1443219697]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.38191986, 1.3316116, -0.6962776)
+
+[node name="右前板沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="57" unique_id=1962973016]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.51405644, 1.2634144, -0.3501339)
+
+[node name="右前板沉窝 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="58" unique_id=904326259]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.38253403, 1.1544027, -0.7427254)
+
+[node name="右后侧壳 · 独立封边面板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="59" unique_id=162932309]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.51393104, 0.88235235, 0.5585356)
+
+[node name="右后板沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="60" unique_id=442990503]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.5770433, 1.0799522, 0.38958836)
+
+[node name="右后板沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="61" unique_id=1873581612]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.49483943, 0.95668936, 0.72408295)
+
+[node name="右后板沉窝 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="62" unique_id=236461572]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.57695174, 0.8207331, 0.32116604)
+
+[node name="右顶甲沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="63" unique_id=1241391148]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.38189936, 1.445713, 0.4813509)
+
+[node name="右顶甲沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="64" unique_id=1879435087]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, -0.29188752, 1.6094184, -0.35975266)
+
+[node name="左中侧壳 · 独立封边面板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="65" unique_id=1576923681]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.5362612, 1.0727706, -0.10064125)
+
+[node name="左中板沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="66" unique_id=258073080]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.540203, 1.2417793, -0.23273277)
+
+[node name="左中板沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="67" unique_id=293464032]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.5783199, 1.1135154, 0.27434826)
+
+[node name="左中板沉窝 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="68" unique_id=749393304]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.54027605, 0.9960971, -0.29752827)
+
+[node name="左侧托 · 七边装甲" parent="Ship/Dorsal_Base/DefaultPointDefense" index="69" unique_id=1833856903]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.53874993, 0.75651455, 0.041428566)
+
+[node name="左侧托 · 凸起银灰检修盖" parent="Ship/Dorsal_Base/DefaultPointDefense" index="70" unique_id=1776103412]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.59099996, 1.0623341, -0.03170204)
+
+[node name="左侧托 · 固定件 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="71" unique_id=1549164840]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.66900015, 0.5100002, -0.39999962)
+
+[node name="左侧托 · 固定件 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="72" unique_id=1536933433]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.669, 0.5100002, 0.3800001)
+
+[node name="左侧托 · 固定件 3" parent="Ship/Dorsal_Base/DefaultPointDefense" index="73" unique_id=2136001411]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.66900015, 0.89000034, 0.22000027)
+
+[node name="左侧托 · 嵌板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="74" unique_id=642120986]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.65900004, 0.7468147, 0.041428566)
+
+[node name="左侧托 · 检修盖黑色座圈" parent="Ship/Dorsal_Base/DefaultPointDefense" index="75" unique_id=1714515846]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.5910001, 1.0245004, -0.03164959)
+
+[node name="左前侧壳 · 独立封边面板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="76" unique_id=1349586158]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.43234634, 1.1981511, -0.5650139)
+
+[node name="左前板沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="77" unique_id=1937567848]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.38191986, 1.3316116, -0.6962776)
+
+[node name="左前板沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="78" unique_id=1667441311]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.5140567, 1.2634144, -0.3501339)
+
+[node name="左前板沉窝 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="79" unique_id=847433305]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.38253427, 1.1544027, -0.7427254)
+
+[node name="左后侧壳 · 独立封边面板" parent="Ship/Dorsal_Base/DefaultPointDefense" index="80" unique_id=581366312]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.51393104, 0.88235235, 0.5585356)
+
+[node name="左后板沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="81" unique_id=334799668]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.5770433, 1.0799522, 0.38958836)
+
+[node name="左后板沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="82" unique_id=1461714676]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.4948393, 0.95668936, 0.72408295)
+
+[node name="左后板沉窝 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="83" unique_id=323204422]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.57695174, 0.8207326, 0.32116604)
+
+[node name="左顶甲沉窝 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="84" unique_id=1488073622]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.38189912, 1.4455094, 0.4813156)
+
+[node name="左顶甲沉窝 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="85" unique_id=1132657808]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0.29192138, 1.609271, -0.35979557)
+
+[node name="暖灰色根部套圈" parent="Ship/Dorsal_Base/DefaultPointDefense" index="87" unique_id=1877905325]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.296546, -0.867692)
+
+[node name="端部表面细圈 0" parent="Ship/Dorsal_Base/DefaultPointDefense" index="88" unique_id=1195147773]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.2858062, -0.82760906)
+
+[node name="端部表面细圈 1" parent="Ship/Dorsal_Base/DefaultPointDefense" index="89" unique_id=1222599414]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.3059936, -0.90295124)
+
+[node name="端部表面细圈 2" parent="Ship/Dorsal_Base/DefaultPointDefense" index="90" unique_id=1059083640]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.3106518, -0.92033577)
+
+[node name="端部表面细圈 3" parent="Ship/Dorsal_Base/DefaultPointDefense" index="91" unique_id=2086155862]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.4962254, -1.6129055)
+
+[node name="颈部暗色衬环" parent="Ship/Dorsal_Base/DefaultPointDefense" index="92" unique_id=1350907013]
+transform = Transform3D(-1, 0, 1.509958e-07, 3.9080593e-08, 0.9659258, 0.25881907, -1.4585075e-07, 0.25881907, -0.9659258, 0, 1.274806, -0.78655624)
+
+[node name="point_defense_Yaw" type="Node3D" parent="Ship/Dorsal_Base/DefaultPointDefense" index="93" unique_id=1728370809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+
+[node name="point_defense_Pitch" type="Node3D" parent="Ship/Dorsal_Base/DefaultPointDefense/point_defense_Yaw" index="0" unique_id=306047685]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881907, 0, 0.25881907, 0.9659258, 0, 0.745, -0.032)
+
+[node name="point_defense_Muzzle" type="Marker3D" parent="Ship/Dorsal_Base/DefaultPointDefense/point_defense_Yaw/point_defense_Pitch" index="0" unique_id=1196678691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046000004, -1.7470001)
+
+[node name="Dorsal_Base_001" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="34" unique_id=1933704440]
+visible = false
+
+[node name="Hull_Dorsal_Spine" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="36" unique_id=2135010220]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Hull_Keel" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="37" unique_id=1330627323]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Main_Base" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="38" unique_id=1522972827]
+layers = 0
+
+[node name="Main_Carriage" parent="Ship/Main_Base/Main_Yaw" parent_id_path=PackedInt32Array(683883084, 1360763076) index="0" unique_id=1578827811]
+layers = 0
+
+[node name="Main_Pitch" parent="Ship/Main_Base/Main_Yaw" parent_id_path=PackedInt32Array(683883084, 1360763076) index="1" unique_id=1878102258]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 0, 0.8687135, -0.008835793)
+
+[node name="Main_Barrel" parent="Ship/Main_Base/Main_Yaw/Main_Pitch" index="0" unique_id=732405212]
+layers = 0
+
+[node name="Main_Muzzle" parent="Ship/Main_Base/Main_Yaw/Main_Pitch/Main_Barrel" index="0" unique_id=1890356616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6015091, -2.3841858e-07)
+
+[node name="Main_Body" parent="Ship/Main_Base/Main_Yaw/Main_Pitch" index="1" unique_id=1325304270]
+layers = 0
+
+[node name="Main_Pitch_Pin" parent="Ship/Main_Base/Main_Yaw/Main_Pitch" index="2" unique_id=1221560173]
+layers = 0
+
+[node name="Main_Sleeve" parent="Ship/Main_Base/Main_Yaw/Main_Pitch" index="3" unique_id=1340411885]
+layers = 0
+
+[node name="Main_Yoke_L" parent="Ship/Main_Base/Main_Yaw" parent_id_path=PackedInt32Array(683883084, 1360763076) index="2" unique_id=1997018038]
+layers = 0
+
+[node name="Main_Yoke_R" parent="Ship/Main_Base/Main_Yaw" parent_id_path=PackedInt32Array(683883084, 1360763076) index="3" unique_id=689816565]
+layers = 0
+
+[node name="BowArt" parent="Ship/Main_Base" index="1" unique_id=442518182 groups=["authored_turret"] instance=ExtResource("bow")]
+transform = Transform3D(0.8835802, 0, 0, 0, 0.8835802, 0, 0, 0, 0.8835802, 0, 0, 0)
+
+[node name="上盘双折唇" parent="Ship/Main_Base/BowArt" index="0" unique_id=75585226]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0, 0.19178718, 0)
+
+[node name="中段缎面长壳" parent="Ship/Main_Base/BowArt" index="1" unique_id=360050624]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.39670306, 1.4458886, -1.7183094)
+
+[node name="主壳 · 沙灰方肩" parent="Ship/Main_Base/BowArt" index="2" unique_id=361003624]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.055107415, 1.2718978, 0.2386961)
+
+[node name="内盘" parent="Ship/Main_Base/BowArt" index="3" unique_id=1319060711]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0, 0.25225365, 0)
+
+[node name="冠板 · 向下折返的肩边" parent="Ship/Main_Base/BowArt" index="4" unique_id=716782782]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.06479347, 1.6815726, 0.2806511)
+
+[node name="冠板 · 细暗缝" parent="Ship/Main_Base/BowArt" index="5" unique_id=1472561316]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.06404281, 1.6498224, 0.27740002)
+
+[node name="分段外套" parent="Ship/Main_Base/BowArt" index="6" unique_id=1982187253]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.22556502, 1.365927, -0.9770298)
+
+[node name="右侧护带 · 长折边" parent="Ship/Main_Base/BowArt" index="7" unique_id=695103744]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.39003253, 1.2951833, 0.37029076)
+
+[node name="右侧盖小钉(1, 1)" parent="Ship/Main_Base/BowArt" index="8" unique_id=2011326519]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.32206595, 1.3285168, 0.9814968)
+
+[node name="右侧盖小钉(1, -1)" parent="Ship/Main_Base/BowArt" index="9" unique_id=1870585832]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.32883787, 1.0420943, 0.95216465)
+
+[node name="右侧盖小钉(-1, 1)" parent="Ship/Main_Base/BowArt" index="10" unique_id=675244562]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.3873917, 1.3590391, 0.69853973)
+
+[node name="右侧盖小钉(-1, -1)" parent="Ship/Main_Base/BowArt" index="11" unique_id=41625407]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.3941636, 1.0726167, 0.6692076)
+
+[node name="右内侧深色间隙" parent="Ship/Main_Base/BowArt" index="12" unique_id=1252649122]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.5446475, 1.2615869, 0.115478516)
+
+[node name="右内圈亮边" parent="Ship/Main_Base/BowArt" index="13" unique_id=1387944521]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.57030684, 1.261587, 0.12140274)
+
+[node name="右冠板 · 小矩形标片" parent="Ship/Main_Base/BowArt" index="14" unique_id=56168324]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.23895806, 1.8272389, 0.014076233)
+
+[node name="右凹面内 · 暗横折线0" parent="Ship/Main_Base/BowArt" index="15" unique_id=1030407521]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.8583468, 0.48858714, 0.18071747)
+
+[node name="右凹面内 · 暗横折线1" parent="Ship/Main_Base/BowArt" index="16" unique_id=1520545757]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.857447, 0.92458713, 0.18461514)
+
+[node name="右外盖同心肩线" parent="Ship/Main_Base/BowArt" index="17" unique_id=1646269163]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.9290694, 1.2615885, 0.20422935)
+
+[node name="右宽肩圆盖" parent="Ship/Main_Base/BowArt" index="18" unique_id=874806348]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.7624227, 1.2615871, 0.16575623)
+
+[node name="右小中心面" parent="Ship/Main_Base/BowArt" index="19" unique_id=807385551]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.9425175, 1.2615863, 0.20733452)
+
+[node name="右尾侧方盖 · 叠唇" parent="Ship/Main_Base/BowArt" index="20" unique_id=241259528]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.33609402, 1.2005666, 0.82026863)
+
+[node name="右尾侧方盖 · 深缝" parent="Ship/Main_Base/BowArt" index="21" unique_id=341412177]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.29614472, 1.2005665, 0.81104565)
+
+[node name="右暖灰隔肩" parent="Ship/Main_Base/BowArt" index="22" unique_id=591708535]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.49528164, 1.2615875, 0.10408211)
+
+[node name="右暗槽" parent="Ship/Main_Base/BowArt" index="23" unique_id=1290262066]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.9045149, 1.2615875, 0.19856071)
+
+[node name="右窗带 · 内衬" parent="Ship/Main_Base/BowArt" index="24" unique_id=514146208]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.36470318, 1.2812599, 0.3629408)
+
+[node name="右脚部 · 长角脚座" parent="Ship/Main_Base/BowArt" index="25" unique_id=1914581326]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.7635342, 0.282214, 0.14240837)
+
+[node name="右高门架 · 凹面与宽脚" parent="Ship/Main_Base/BowArt" index="26" unique_id=1963528584]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, -0.80237055, 0.78561914, 0.1660862)
+
+[node name="外扩多面底裙" parent="Ship/Main_Base/BowArt" index="27" unique_id=839512153]
+transform = Transform3D(-0.99999994, 0, 1.5099579e-07, 0, 0.99999994, 0, -1.5099579e-07, 0, -0.99999994, 0, -0.097412825, 0)
+
+[node name="左侧护带 · 长折边" parent="Ship/Main_Base/BowArt" index="28" unique_id=1707497320]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.5128838, 1.2951833, 0.16183662)
+
+[node name="左侧盖小钉(1, 1)" parent="Ship/Main_Base/BowArt" index="29" unique_id=796986796]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.719731, 1.3285168, 0.7409792)
+
+[node name="左侧盖小钉(1, -1)" parent="Ship/Main_Base/BowArt" index="30" unique_id=896751822]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.71295905, 1.0420943, 0.71164703)
+
+[node name="左侧盖小钉(-1, 1)" parent="Ship/Main_Base/BowArt" index="31" unique_id=2127421262]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.6544051, 1.3590391, 0.45802212)
+
+[node name="左侧盖小钉(-1, -1)" parent="Ship/Main_Base/BowArt" index="32" unique_id=2059392956]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.6476332, 1.0726167, 0.42868996)
+
+[node name="左内侧深色间隙" parent="Ship/Main_Base/BowArt" index="33" unique_id=1909971375]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.54014856, 1.2615869, -0.1349659)
+
+[node name="左内圈亮边" parent="Ship/Main_Base/BowArt" index="34" unique_id=495455408]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.5658079, 1.261587, -0.14089012)
+
+[node name="左冠板 · 小矩形标片" parent="Ship/Main_Base/BowArt" index="35" unique_id=725872365]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.22094476, 1.8272389, -0.09210014)
+
+[node name="左凹面内 · 暗横折线0" parent="Ship/Main_Base/BowArt" index="36" unique_id=462302994]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.85069823, 0.48858714, -0.21384716)
+
+[node name="左凹面内 · 暗横折线1" parent="Ship/Main_Base/BowArt" index="37" unique_id=316183517]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.85159826, 0.92458713, -0.20994854)
+
+[node name="左外盖同心肩线" parent="Ship/Main_Base/BowArt" index="38" unique_id=647551328]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.9245704, 1.2615885, -0.22371674)
+
+[node name="左宽肩圆盖" parent="Ship/Main_Base/BowArt" index="39" unique_id=55079102]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.7579237, 1.2615871, -0.1852436)
+
+[node name="左小中心面" parent="Ship/Main_Base/BowArt" index="40" unique_id=251357694]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.93801856, 1.2615863, -0.2268219)
+
+[node name="左尾侧方盖 · 叠唇" parent="Ship/Main_Base/BowArt" index="41" unique_id=1858639477]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.66166127, 1.2005666, 0.58991814)
+
+[node name="左尾侧方盖 · 深缝" parent="Ship/Main_Base/BowArt" index="42" unique_id=1870451619]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.62171197, 1.2005665, 0.5991411)
+
+[node name="左暖灰隔肩" parent="Ship/Main_Base/BowArt" index="43" unique_id=1345888758]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.49078262, 1.2615875, -0.12356949)
+
+[node name="左暗槽" parent="Ship/Main_Base/BowArt" index="44" unique_id=1886728515]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.90001595, 1.2615875, -0.2180481)
+
+[node name="左窗带 · 内衬" parent="Ship/Main_Base/BowArt" index="45" unique_id=1616006208]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.48689607, 1.2812599, 0.16633415)
+
+[node name="左脚部 · 长角脚座" parent="Ship/Main_Base/BowArt" index="46" unique_id=1946219532]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.748688, 0.282214, -0.20671558)
+
+[node name="左高门架 · 凹面与宽脚" parent="Ship/Main_Base/BowArt" index="47" unique_id=1038787654]
+transform = Transform3D(-0.97437, 0, -0.2249509, 0, 0.99999994, 0, 0.2249509, 0, -0.97437, 0.7939732, 0.78561914, -0.20245934)
+
+[node name="底裙内收暗边" parent="Ship/Main_Base/BowArt" index="48" unique_id=525240033]
+transform = Transform3D(-0.99999994, 0, 1.5099579e-07, 0, 0.99999994, 0, -1.5099579e-07, 0, -0.99999994, 0, 0.11992079, 0)
+
+[node name="正面暗环" parent="Ship/Main_Base/BowArt" index="49" unique_id=1522045996]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.14214855, 1.3269529, -0.6157131)
+
+[node name="短宽端环 · 封闭暗面" parent="Ship/Main_Base/BowArt" index="50" unique_id=1681986357]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.5926435, 1.5374373, -2.5670214)
+
+[node name="端环 · 亮暗刻面00" parent="Ship/Main_Base/BowArt" index="51" unique_id=1004201218]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.6619202, 1.5092674, -2.2759523)
+
+[node name="端环 · 亮暗刻面01" parent="Ship/Main_Base/BowArt" index="52" unique_id=1366341672]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.63533676, 1.5870014, -2.2737045)
+
+[node name="端环 · 亮暗刻面02" parent="Ship/Main_Base/BowArt" index="53" unique_id=1915058087]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.5694163, 1.6350437, -2.283741)
+
+[node name="端环 · 亮暗刻面03" parent="Ship/Main_Base/BowArt" index="54" unique_id=985084778]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.48933804, 1.6350437, -2.302229)
+
+[node name="端环 · 亮暗刻面04" parent="Ship/Main_Base/BowArt" index="55" unique_id=41240520]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.42568922, 1.5870014, -2.3221054)
+
+[node name="端环 · 亮暗刻面05" parent="Ship/Main_Base/BowArt" index="56" unique_id=1867923380]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.4027816, 1.5092674, -2.3357792)
+
+[node name="端环 · 亮暗刻面06" parent="Ship/Main_Base/BowArt" index="57" unique_id=733904533]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.42936504, 1.4315335, -2.338027)
+
+[node name="端环 · 亮暗刻面07" parent="Ship/Main_Base/BowArt" index="58" unique_id=1414571885]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.49528557, 1.3834912, -2.3279905)
+
+[node name="端环 · 亮暗刻面08" parent="Ship/Main_Base/BowArt" index="59" unique_id=1556168172]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.57536376, 1.3834912, -2.3095026)
+
+[node name="端环 · 亮暗刻面09" parent="Ship/Main_Base/BowArt" index="60" unique_id=19627315]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.6390126, 1.4315335, -2.2896261)
+
+[node name="端环前暗段" parent="Ship/Main_Base/BowArt" index="61" unique_id=1626718183]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.5319034, 1.5090584, -2.3039265)
+
+[node name="腹甲 · 下层短护边" parent="Ship/Main_Base/BowArt" index="62" unique_id=526709472]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.04652664, 0.908972, 0.20152855)
+
+[node name="镍色根圈" parent="Ship/Main_Base/BowArt" index="63" unique_id=1061589497]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, -0.15706298, 1.3339205, -0.68031406)
+
+[node name="顶窗 · 浅沙面" parent="Ship/Main_Base/BowArt" index="64" unique_id=801483117]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.08836897, 1.7937812, 0.38276768)
+
+[node name="顶窗 · 深色嵌边" parent="Ship/Main_Base/BowArt" index="65" unique_id=1396350064]
+transform = Transform3D(-0.9743701, 0.02351379, -0.22371863, 1.5783362e-08, 0.99452204, 0.10452847, 0.22495092, 0.101849414, -0.9690325, 0.088098735, 1.7823519, 0.38159752)
+
+[node name="Monitor_Dorsal_Case" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="39" unique_id=699485131]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Legend_Dorsal" parent="Ship/Monitor_Dorsal_Case" index="0" unique_id=2106360170]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Screen_Dorsal" parent="Ship/Monitor_Dorsal_Case" index="1" unique_id=1077284034]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Monitor_Fore_Case" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="40" unique_id=2136886839]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Legend_Fore" parent="Ship/Monitor_Fore_Case" index="0" unique_id=807043801]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Screen_Fore" parent="Ship/Monitor_Fore_Case" index="1" unique_id=1211369387]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Monitor_Port_Case" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="41" unique_id=379606892]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Legend_Port" parent="Ship/Monitor_Port_Case" index="0" unique_id=691099408]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Screen_Port" parent="Ship/Monitor_Port_Case" index="1" unique_id=432079894]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Monitor_Starboard_Case" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="42" unique_id=2031832235]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Legend_Starboard" parent="Ship/Monitor_Starboard_Case" index="0" unique_id=744265104]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Screen_Starboard" parent="Ship/Monitor_Starboard_Case" index="1" unique_id=1418518523]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Port_Base" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="43" unique_id=1395570049]
+layers = 0
+
+[node name="Port_Carriage" parent="Ship/Port_Base/Port_Yaw" parent_id_path=PackedInt32Array(683883084, 72795374) index="1" unique_id=2022037120]
+layers = 0
+
+[node name="Port_Barrel" parent="Ship/Port_Base/Port_Yaw/Port_Pitch" parent_id_path=PackedInt32Array(683883084, 1194916214) index="0" unique_id=1953426240]
+layers = 0
+
+[node name="Port_Body" parent="Ship/Port_Base/Port_Yaw/Port_Pitch" parent_id_path=PackedInt32Array(683883084, 1194916214) index="1" unique_id=530290754]
+layers = 0
+
+[node name="Port_Pitch_Pin" parent="Ship/Port_Base/Port_Yaw/Port_Pitch" parent_id_path=PackedInt32Array(683883084, 1194916214) index="2" unique_id=1129161398]
+layers = 0
+
+[node name="Port_Sleeve" parent="Ship/Port_Base/Port_Yaw/Port_Pitch" parent_id_path=PackedInt32Array(683883084, 1194916214) index="3" unique_id=634648040]
+layers = 0
+
+[node name="Port_Yoke_L" parent="Ship/Port_Base/Port_Yaw" parent_id_path=PackedInt32Array(683883084, 72795374) index="3" unique_id=28979765]
+layers = 0
+
+[node name="Port_Yoke_R" parent="Ship/Port_Base/Port_Yaw" parent_id_path=PackedInt32Array(683883084, 72795374) index="4" unique_id=893674968]
+layers = 0
+
+[node name="DefaultPointDefense" parent="Ship/Port_Base" index="1" unique_id=202037907 groups=["authored_turret"] instance=ExtResource("flak")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18200001, 0)
+
+[node name="01 · 一体式窗座与软边垫" parent="Ship/Port_Base/DefaultPointDefense" index="0" unique_id=1926433282]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.31270885, 1.3099434, -0.5106678)
+
+[node name="01 壳体 · 上下装甲之间的暗色芯体" parent="Ship/Port_Base/DefaultPointDefense" index="1" unique_id=1043706411]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.0035967827, 1.0406249, 0.0007646084)
+
+[node name="02 · 八角收尖窄框" parent="Ship/Port_Base/DefaultPointDefense" index="2" unique_id=1370195927]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.30647802, 1.3110483, -0.54503345)
+
+[node name="02 顶甲 · 连续暗色下翻边" parent="Ship/Port_Base/DefaultPointDefense" index="3" unique_id=1034238858]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.02402258, 1.486913, 0.0051062107)
+
+[node name="03 · 烟青观察玻璃" parent="Ship/Port_Base/DefaultPointDefense" index="4" unique_id=884979962]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.30783606, 1.3121529, -0.5436969)
+
+[node name="03 顶甲 · 完整盾形冲压盖板" parent="Ship/Port_Base/DefaultPointDefense" index="5" unique_id=1979976159]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.025296211, 1.5055344, 0.005377054)
+
+[node name="04 · 左前短遮檐" parent="Ship/Port_Base/DefaultPointDefense" index="6" unique_id=336044747]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.29550266, 1.373435, -0.49874258)
+
+[node name="05 · 窗端压条" parent="Ship/Port_Base/DefaultPointDefense" index="7" unique_id=1103275600]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.13878012, 1.3462536, -0.54890466)
+
+[node name="上层 · 浮置转盘外观" parent="Ship/Port_Base/DefaultPointDefense" index="8" unique_id=881766475]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0, 0.36874986, 0)
+
+[node name="上座表面分瓣 00" parent="Ship/Port_Base/DefaultPointDefense" index="9" unique_id=196320249]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.15965414, 0.37100005, 0.86141634)
+
+[node name="上座表面分瓣 01" parent="Ship/Port_Base/DefaultPointDefense" index="10" unique_id=285281268]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.47715092, 0.37100005, 0.7347479)
+
+[node name="上座表面分瓣 02" parent="Ship/Port_Base/DefaultPointDefense" index="11" unique_id=484785918]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.72200584, 0.37100005, 0.49622107)
+
+[node name="上座表面分瓣 03" parent="Ship/Port_Base/DefaultPointDefense" index="12" unique_id=1083139373]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.8569417, 0.37100005, 0.18214846)
+
+[node name="上座表面分瓣 04" parent="Ship/Port_Base/DefaultPointDefense" index="13" unique_id=177954266]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.86141634, 0.37100005, -0.15965414)
+
+[node name="上座表面分瓣 05" parent="Ship/Port_Base/DefaultPointDefense" index="14" unique_id=832083490]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.7347479, 0.37100005, -0.47715092)
+
+[node name="上座表面分瓣 06" parent="Ship/Port_Base/DefaultPointDefense" index="15" unique_id=234498646]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.4962206, 0.37100005, -0.72200584)
+
+[node name="上座表面分瓣 07" parent="Ship/Port_Base/DefaultPointDefense" index="16" unique_id=1342857299]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.18214846, 0.37100005, -0.85694194)
+
+[node name="上座表面分瓣 08" parent="Ship/Port_Base/DefaultPointDefense" index="17" unique_id=1147370990]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.15965414, 0.37100005, -0.86141634)
+
+[node name="上座表面分瓣 09" parent="Ship/Port_Base/DefaultPointDefense" index="18" unique_id=579011847]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.47715092, 0.37100005, -0.7347479)
+
+[node name="上座表面分瓣 10" parent="Ship/Port_Base/DefaultPointDefense" index="19" unique_id=1655843989]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.72200584, 0.37100005, -0.49622083)
+
+[node name="上座表面分瓣 11" parent="Ship/Port_Base/DefaultPointDefense" index="20" unique_id=976744247]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.8569417, 0.37100005, -0.18214846)
+
+[node name="上座表面分瓣 12" parent="Ship/Port_Base/DefaultPointDefense" index="21" unique_id=1629589398]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.86141634, 0.37100005, 0.15965414)
+
+[node name="上座表面分瓣 13" parent="Ship/Port_Base/DefaultPointDefense" index="22" unique_id=1917053466]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.7347479, 0.37100005, 0.47715092)
+
+[node name="上座表面分瓣 14" parent="Ship/Port_Base/DefaultPointDefense" index="23" unique_id=183863975]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.4962206, 0.37100005, 0.72200584)
+
+[node name="上座表面分瓣 15" parent="Ship/Port_Base/DefaultPointDefense" index="24" unique_id=1083318868]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.18214846, 0.37100005, 0.8569417)
+
+[node name="中央暗托" parent="Ship/Port_Base/DefaultPointDefense" index="41" unique_id=2095895395]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0, 0.55999994, 0)
+
+[node name="单管 · 八角外形" parent="Ship/Port_Base/DefaultPointDefense" index="43" unique_id=1928908768]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -1.4987783, 1.1760206, -0.3185749)
+
+[node name="右中侧壳 · 独立封边面板" parent="Ship/Port_Base/DefaultPointDefense" index="44" unique_id=2139383858]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.21761942, 1.0587955, 0.5019851)
+
+[node name="右中板沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="45" unique_id=2065579273]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.3768139, 1.1994944, 0.4721775)
+
+[node name="右中板沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="46" unique_id=186756284]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.12608767, 1.1703427, 0.61804056)
+
+[node name="右中板沉窝 2" parent="Ship/Port_Base/DefaultPointDefense" index="47" unique_id=570220360]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.3931899, 0.94596267, 0.46877098)
+
+[node name="右侧托 · 七边装甲" parent="Ship/Port_Base/DefaultPointDefense" index="48" unique_id=507287868]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.071489334, 0.7565142, 0.5355902)
+
+[node name="右侧托 · 凸起银灰检修盖" parent="Ship/Port_Base/DefaultPointDefense" index="49" unique_id=2008703231]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.15388489, 1.0623336, 0.5714941)
+
+[node name="右侧托 · 固定件 1" parent="Ship/Port_Base/DefaultPointDefense" index="50" unique_id=180180342]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.53035164, 0.51, 0.5712161)
+
+[node name="右侧托 · 固定件 2" parent="Ship/Port_Base/DefaultPointDefense" index="51" unique_id=33910712]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.23260307, 0.51, 0.7333875)
+
+[node name="右侧托 · 固定件 3" parent="Ship/Port_Base/DefaultPointDefense" index="52" unique_id=676922687]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.076099396, 0.89, 0.7001214)
+
+[node name="右侧托 · 嵌板" parent="Ship/Port_Base/DefaultPointDefense" index="53" unique_id=1092681648]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.09649038, 0.74681437, 0.653213)
+
+[node name="右侧托 · 检修盖黑色座圈" parent="Ship/Port_Base/DefaultPointDefense" index="54" unique_id=1766217924]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.15383434, 1.0245001, 0.57150507)
+
+[node name="右前侧壳 · 独立封边面板" parent="Ship/Port_Base/DefaultPointDefense" index="55" unique_id=850797814]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.66529465, 1.0932655, 0.30059242)
+
+[node name="右前板沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="56" unique_id=1443219697]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.8057556, 1.1992278, 0.21918344)
+
+[node name="右前板沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="57" unique_id=1962973016]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.48814106, 1.1983309, 0.42178345)
+
+[node name="右前板沉窝 2" parent="Ship/Port_Base/DefaultPointDefense" index="58" unique_id=904326259]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.81740713, 1.016412, 0.21733475)
+
+[node name="右后侧壳 · 独立封边面板" parent="Ship/Port_Base/DefaultPointDefense" index="59" unique_id=162932309]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.45548916, 0.99765253, 0.62223005)
+
+[node name="右后板沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="60" unique_id=442990503]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.24326801, 1.159385, 0.64164305)
+
+[node name="右后板沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="61" unique_id=1873581612]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.6045389, 1.1022117, 0.6343932)
+
+[node name="右后板沉窝 2" parent="Ship/Port_Base/DefaultPointDefense" index="62" unique_id=236461572]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.22596979, 0.89187276, 0.6378727)
+
+[node name="右顶甲沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="63" unique_id=1241391148]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.30368376, 1.5359352, 0.45498133)
+
+[node name="右顶甲沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="64" unique_id=1879435087]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.5157633, 1.5361423, 0.18877983)
+
+[node name="左中侧壳 · 独立封边面板" parent="Ship/Port_Base/DefaultPointDefense" index="65" unique_id=1576923681]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.005370617, 1.0587955, -0.54710007)
+
+[node name="左中板沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="66" unique_id=258073080]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.15218496, 1.1994944, -0.5846193)
+
+[node name="左中板沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="67" unique_id=293464032]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.36656666, 1.1703427, -0.5133238)
+
+[node name="左中板沉窝 2" parent="Ship/Port_Base/DefaultPointDefense" index="68" unique_id=749393304]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.16853046, 0.94596267, -0.58816814)
+
+[node name="左侧托 · 七边装甲" parent="Ship/Port_Base/DefaultPointDefense" index="69" unique_id=1833856903]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.15253544, 0.7565142, -0.5183635)
+
+[node name="左侧托 · 凸起银灰检修盖" parent="Ship/Port_Base/DefaultPointDefense" index="70" unique_id=1776103412]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.09186697, 1.0623336, -0.58467627)
+
+[node name="左侧托 · 固定件 1" parent="Ship/Port_Base/DefaultPointDefense" index="71" unique_id=1549164840]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, -0.25216627, 0.51, -0.7375455)
+
+[node name="左侧托 · 固定件 2" parent="Ship/Port_Base/DefaultPointDefense" index="72" unique_id=1536933433]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.5107889, 0.51, -0.57537436)
+
+[node name="左侧托 · 固定件 3" parent="Ship/Port_Base/DefaultPointDefense" index="73" unique_id=2136001411]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.35428524, 0.89, -0.6086402)
+
+[node name="左侧托 · 嵌板" parent="Ship/Port_Base/DefaultPointDefense" index="74" unique_id=642120986]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.17753696, 0.74681437, -0.63598585)
+
+[node name="左侧托 · 检修盖黑色座圈" parent="Ship/Port_Base/DefaultPointDefense" index="75" unique_id=1714515846]
+transform = Transform3D(-0.20791169, 0, -0.97814757, 0, 1, 0, 0.97814757, 0, -0.20791169, 0.091917515, 1.0245001, -0.5846658)
+
+[node name="左前侧壳 · 独立封边面板" parent="Ship/Port_Base/DefaultPointDefense" index="76" unique_id=1349586158]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.48551512, 1.0932655, -0.5452044)
+
+[node name="左前板沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="77" unique_id=1937567848]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.646945, 1.1992278, -0.52796435)
+
+[node name="左前板沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="78" unique_id=1667441311]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.2743845, 1.1983309, -0.583863)
+
+[node name="左前板沉窝 2" parent="Ship/Port_Base/DefaultPointDefense" index="79" unique_id=847433305]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.65834045, 1.016412, -0.5310147)
+
+[node name="左后侧壳 · 独立封边面板" parent="Ship/Port_Base/DefaultPointDefense" index="80" unique_id=581366312]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.66919374, 0.99765253, -0.38317108)
+
+[node name="左后板沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="81" unique_id=334799668]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.4832163, 1.159385, -0.48722386)
+
+[node name="左后板沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="82" unique_id=1461714676]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.81030464, 1.1022117, -0.3336587)
+
+[node name="左后板沉窝 2" parent="Ship/Port_Base/DefaultPointDefense" index="83" unique_id=323204422]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.46587992, 0.89187264, -0.4908154)
+
+[node name="左顶甲沉窝 0" parent="Ship/Port_Base/DefaultPointDefense" index="84" unique_id=1488073622]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, 0.46249008, 1.5357285, -0.2921257)
+
+[node name="左顶甲沉窝 1" parent="Ship/Port_Base/DefaultPointDefense" index="85" unique_id=1132657808]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.39439726, 1.5359898, -0.38227463)
+
+[node name="暖灰色根部套圈" parent="Ship/Port_Base/DefaultPointDefense" index="87" unique_id=1877905325]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.88439417, 1.1320992, -0.18798351)
+
+[node name="端部表面细圈 0" parent="Ship/Port_Base/DefaultPointDefense" index="88" unique_id=1195147773]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.8439026, 1.1292048, -0.17937684)
+
+[node name="端部表面细圈 1" parent="Ship/Port_Base/DefaultPointDefense" index="89" unique_id=1222599414]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.920012, 1.1346455, -0.19555426)
+
+[node name="端部表面细圈 2" parent="Ship/Port_Base/DefaultPointDefense" index="90" unique_id=1059083640]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.9375739, 1.1359007, -0.19928718)
+
+[node name="端部表面细圈 3" parent="Ship/Port_Base/DefaultPointDefense" index="91" unique_id=2086155862]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -1.6371984, 1.1859164, -0.34799695)
+
+[node name="颈部暗色衬环" parent="Ship/Port_Base/DefaultPointDefense" index="92" unique_id=1350907013]
+transform = Transform3D(-0.20791169, 0.06823213, -0.9757649, 1.05329345e-08, 0.9975641, 0.06975647, 0.97814757, 0.014503175, -0.20740522, -0.8024316, 1.1262398, -0.17056179)
+
+[node name="point_defense_Yaw" type="Node3D" parent="Ship/Port_Base/DefaultPointDefense" index="93" unique_id=518755751]
+transform = Transform3D(0.20791154, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791154, 0, 0.28, 0)
+
+[node name="point_defense_Pitch" type="Node3D" parent="Ship/Port_Base/DefaultPointDefense/point_defense_Yaw" index="0" unique_id=1370996150]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0, 0.745, -0.032)
+
+[node name="point_defense_Muzzle" type="Marker3D" parent="Ship/Port_Base/DefaultPointDefense/point_defense_Yaw/point_defense_Pitch" index="0" unique_id=1920488140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046000004, -1.7470001)
+
+[node name="Port_Base_001" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="44" unique_id=1215573246]
+visible = false
+
+[node name="Port_Open_Sponson" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="45" unique_id=1384942023]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Port_Open_Sponson_001" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="46" unique_id=785444581]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Port_Shoulder" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="47" unique_id=1029655405]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Seat_Back" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="54" unique_id=525541288]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Seat_Pan" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="55" unique_id=1626197506]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Seat_Pedestal" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="56" unique_id=1135636968]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Starboard_Base" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="57" unique_id=855564135]
+layers = 0
+
+[node name="Starboard_Carriage" parent="Ship/Starboard_Base/Starboard_Yaw" parent_id_path=PackedInt32Array(683883084, 629719165) index="1" unique_id=202143355]
+layers = 0
+
+[node name="Starboard_Barrel" parent="Ship/Starboard_Base/Starboard_Yaw/Starboard_Pitch" parent_id_path=PackedInt32Array(683883084, 456428823) index="0" unique_id=1975821344]
+layers = 0
+
+[node name="Starboard_Body" parent="Ship/Starboard_Base/Starboard_Yaw/Starboard_Pitch" parent_id_path=PackedInt32Array(683883084, 456428823) index="1" unique_id=454472944]
+layers = 0
+
+[node name="Starboard_Pitch_Pin" parent="Ship/Starboard_Base/Starboard_Yaw/Starboard_Pitch" parent_id_path=PackedInt32Array(683883084, 456428823) index="2" unique_id=526331853]
+layers = 0
+
+[node name="Starboard_Sleeve" parent="Ship/Starboard_Base/Starboard_Yaw/Starboard_Pitch" parent_id_path=PackedInt32Array(683883084, 456428823) index="3" unique_id=1387642302]
+layers = 0
+
+[node name="Starboard_Yoke_L" parent="Ship/Starboard_Base/Starboard_Yaw" parent_id_path=PackedInt32Array(683883084, 629719165) index="3" unique_id=555540892]
+layers = 0
+
+[node name="Starboard_Yoke_R" parent="Ship/Starboard_Base/Starboard_Yaw" parent_id_path=PackedInt32Array(683883084, 629719165) index="4" unique_id=160928288]
+layers = 0
+
+[node name="DefaultPointDefense" parent="Ship/Starboard_Base" index="1" unique_id=628917641 groups=["authored_turret"] instance=ExtResource("flak")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18200001, 0)
+
+[node name="01 · 一体式窗座与软边垫" parent="Ship/Starboard_Base/DefaultPointDefense" index="0" unique_id=1926433282]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.49338055, 1.3099437, 0.3393283)
+
+[node name="01 壳体 · 上下装甲之间的暗色芯体" parent="Ship/Starboard_Base/DefaultPointDefense" index="1" unique_id=1043706411]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.0035967827, 1.0406251, 0.0007646084)
+
+[node name="02 · 八角收尖窄框" parent="Ship/Starboard_Base/DefaultPointDefense" index="2" unique_id=1370195927]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.50166655, 1.3110485, 0.37325716)
+
+[node name="02 顶甲 · 连续暗色下翻边" parent="Ship/Starboard_Base/DefaultPointDefense" index="3" unique_id=1034238858]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.02402258, 1.4869132, 0.0051062107)
+
+[node name="03 · 烟青观察玻璃" parent="Ship/Starboard_Base/DefaultPointDefense" index="4" unique_id=884979962]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.5023637, 1.3121531, 0.3714838)
+
+[node name="03 顶甲 · 完整盾形冲压盖板" parent="Ship/Starboard_Base/DefaultPointDefense" index="5" unique_id=1979976159]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.025296211, 1.5055346, 0.005377054)
+
+[node name="04 · 左前短遮檐" parent="Ship/Starboard_Base/DefaultPointDefense" index="6" unique_id=336044747]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.47281218, 1.3734353, 0.33543253)
+
+[node name="05 · 窗端压条" parent="Ship/Starboard_Base/DefaultPointDefense" index="7" unique_id=1103275600]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.3500414, 1.3462539, 0.44500256)
+
+[node name="上层 · 浮置转盘外观" parent="Ship/Starboard_Base/DefaultPointDefense" index="8" unique_id=881766475]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0, 0.36874986, 0)
+
+[node name="上座表面分瓣 00" parent="Ship/Starboard_Base/DefaultPointDefense" index="9" unique_id=196320249]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.4962206, 0.37100005, -0.72200584)
+
+[node name="上座表面分瓣 01" parent="Ship/Starboard_Base/DefaultPointDefense" index="10" unique_id=285281268]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.7347479, 0.37100005, -0.47715116)
+
+[node name="上座表面分瓣 02" parent="Ship/Starboard_Base/DefaultPointDefense" index="11" unique_id=484785918]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.86141634, 0.37100005, -0.15965438)
+
+[node name="上座表面分瓣 03" parent="Ship/Starboard_Base/DefaultPointDefense" index="12" unique_id=1083139373]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.8569417, 0.37100005, 0.18214846)
+
+[node name="上座表面分瓣 04" parent="Ship/Starboard_Base/DefaultPointDefense" index="13" unique_id=177954266]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.72200584, 0.37100005, 0.4962206)
+
+[node name="上座表面分瓣 05" parent="Ship/Starboard_Base/DefaultPointDefense" index="14" unique_id=832083490]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.47715092, 0.37100005, 0.7347479)
+
+[node name="上座表面分瓣 06" parent="Ship/Starboard_Base/DefaultPointDefense" index="15" unique_id=234498646]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.15965414, 0.37100005, 0.86141634)
+
+[node name="上座表面分瓣 07" parent="Ship/Starboard_Base/DefaultPointDefense" index="16" unique_id=1342857299]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.18214846, 0.37100005, 0.8569417)
+
+[node name="上座表面分瓣 08" parent="Ship/Starboard_Base/DefaultPointDefense" index="17" unique_id=1147370990]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.4962206, 0.37100005, 0.72200584)
+
+[node name="上座表面分瓣 09" parent="Ship/Starboard_Base/DefaultPointDefense" index="18" unique_id=579011847]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.7347479, 0.37100005, 0.47715092)
+
+[node name="上座表面分瓣 10" parent="Ship/Starboard_Base/DefaultPointDefense" index="19" unique_id=1655843989]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.86141634, 0.37100005, 0.15965414)
+
+[node name="上座表面分瓣 11" parent="Ship/Starboard_Base/DefaultPointDefense" index="20" unique_id=976744247]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.8569417, 0.37100005, -0.18214846)
+
+[node name="上座表面分瓣 12" parent="Ship/Starboard_Base/DefaultPointDefense" index="21" unique_id=1629589398]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.72200584, 0.37100005, -0.4962206)
+
+[node name="上座表面分瓣 13" parent="Ship/Starboard_Base/DefaultPointDefense" index="22" unique_id=1917053466]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.47715092, 0.37100005, -0.7347479)
+
+[node name="上座表面分瓣 14" parent="Ship/Starboard_Base/DefaultPointDefense" index="23" unique_id=183863975]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.15965414, 0.37100005, -0.86141634)
+
+[node name="上座表面分瓣 15" parent="Ship/Starboard_Base/DefaultPointDefense" index="24" unique_id=1083318868]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.18214846, 0.37100005, -0.85694194)
+
+[node name="中央暗托" parent="Ship/Starboard_Base/DefaultPointDefense" index="41" unique_id=2095895395]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0, 0.55999994, 0)
+
+[node name="单管 · 八角外形" parent="Ship/Starboard_Base/DefaultPointDefense" index="43" unique_id=1928908768]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 1.4987779, 1.1760209, -0.3185749)
+
+[node name="右中侧壳 · 独立封边面板" parent="Ship/Starboard_Base/DefaultPointDefense" index="44" unique_id=2139383858]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.005370617, 1.0587957, -0.54710007)
+
+[node name="右中板沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="45" unique_id=2065579273]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.15218496, 1.1994946, -0.5846193)
+
+[node name="右中板沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="46" unique_id=186756284]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.36656666, 1.1703429, -0.5133238)
+
+[node name="右中板沉窝 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="47" unique_id=570220360]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.16853046, 0.9459628, -0.58816814)
+
+[node name="右侧托 · 七边装甲" parent="Ship/Starboard_Base/DefaultPointDefense" index="48" unique_id=507287868]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.15253544, 0.7565142, -0.5183635)
+
+[node name="右侧托 · 凸起银灰检修盖" parent="Ship/Starboard_Base/DefaultPointDefense" index="49" unique_id=2008703231]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.09186697, 1.0623336, -0.58467627)
+
+[node name="右侧托 · 固定件 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="50" unique_id=180180342]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.25216627, 0.51, -0.7375455)
+
+[node name="右侧托 · 固定件 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="51" unique_id=33910712]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.5107889, 0.51, -0.5753746)
+
+[node name="右侧托 · 固定件 3" parent="Ship/Starboard_Base/DefaultPointDefense" index="52" unique_id=676922687]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.35428524, 0.89, -0.6086402)
+
+[node name="右侧托 · 嵌板" parent="Ship/Starboard_Base/DefaultPointDefense" index="53" unique_id=1092681648]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.17753696, 0.74681437, -0.63598585)
+
+[node name="右侧托 · 检修盖黑色座圈" parent="Ship/Starboard_Base/DefaultPointDefense" index="54" unique_id=1766217924]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.091917515, 1.0245001, -0.5846658)
+
+[node name="右前侧壳 · 独立封边面板" parent="Ship/Starboard_Base/DefaultPointDefense" index="55" unique_id=850797814]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.48551512, 1.0932658, -0.5452044)
+
+[node name="右前板沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="56" unique_id=1443219697]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.6469445, 1.199228, -0.5279641)
+
+[node name="右前板沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="57" unique_id=1962973016]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.2743845, 1.1983311, -0.583863)
+
+[node name="右前板沉窝 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="58" unique_id=904326259]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.65834093, 1.0164123, -0.53101444)
+
+[node name="右后侧壳 · 独立封边面板" parent="Ship/Starboard_Base/DefaultPointDefense" index="59" unique_id=162932309]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.66919374, 0.99765277, -0.38317132)
+
+[node name="右后板沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="60" unique_id=442990503]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.4832158, 1.1593852, -0.4872241)
+
+[node name="右后板沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="61" unique_id=1873581612]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.81030464, 1.102212, -0.33365893)
+
+[node name="右后板沉窝 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="62" unique_id=236461572]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.46587992, 0.891873, -0.4908154)
+
+[node name="右顶甲沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="63" unique_id=1241391148]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.46248627, 1.5359354, -0.29212666)
+
+[node name="右顶甲沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="64" unique_id=1879435087]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.39438963, 1.5361426, -0.3822384)
+
+[node name="左中侧壳 · 独立封边面板" parent="Ship/Starboard_Base/DefaultPointDefense" index="65" unique_id=1576923681]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.21761942, 1.0587957, 0.5019851)
+
+[node name="左中板沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="66" unique_id=258073080]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.3768139, 1.1994946, 0.4721775)
+
+[node name="左中板沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="67" unique_id=293464032]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.12608767, 1.1703429, 0.61804056)
+
+[node name="左中板沉窝 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="68" unique_id=749393304]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.3931899, 0.9459628, 0.46877146)
+
+[node name="左侧托 · 七边装甲" parent="Ship/Starboard_Base/DefaultPointDefense" index="69" unique_id=1833856903]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.07148886, 0.7565142, 0.5355902)
+
+[node name="左侧托 · 凸起银灰检修盖" parent="Ship/Starboard_Base/DefaultPointDefense" index="70" unique_id=1776103412]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.15388441, 1.0623336, 0.5714941)
+
+[node name="左侧托 · 固定件 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="71" unique_id=1549164840]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.53035164, 0.51, 0.5712161)
+
+[node name="左侧托 · 固定件 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="72" unique_id=1536933433]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.23260355, 0.51, 0.7333875)
+
+[node name="左侧托 · 固定件 3" parent="Ship/Starboard_Base/DefaultPointDefense" index="73" unique_id=2136001411]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, -0.07609987, 0.89, 0.7001214)
+
+[node name="左侧托 · 嵌板" parent="Ship/Starboard_Base/DefaultPointDefense" index="74" unique_id=642120986]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.09649038, 0.74681437, 0.653213)
+
+[node name="左侧托 · 检修盖黑色座圈" parent="Ship/Starboard_Base/DefaultPointDefense" index="75" unique_id=1714515846]
+transform = Transform3D(-0.20791139, 0, 0.9781477, 0, 1, 0, -0.9781477, 0, -0.20791139, 0.15383387, 1.0245001, 0.57150507)
+
+[node name="左前侧壳 · 独立封边面板" parent="Ship/Starboard_Base/DefaultPointDefense" index="76" unique_id=1349586158]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.66529465, 1.0932658, 0.3005929)
+
+[node name="左前板沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="77" unique_id=1937567848]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.8057561, 1.199228, 0.21918392)
+
+[node name="左前板沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="78" unique_id=1667441311]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.48814106, 1.1983311, 0.42178345)
+
+[node name="左前板沉窝 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="79" unique_id=847433305]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.81740713, 1.0164123, 0.21733522)
+
+[node name="左后侧壳 · 独立封边面板" parent="Ship/Starboard_Base/DefaultPointDefense" index="80" unique_id=581366312]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.45548916, 0.99765277, 0.6222296)
+
+[node name="左后板沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="81" unique_id=334799668]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.24326801, 1.1593852, 0.64164305)
+
+[node name="左后板沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="82" unique_id=1461714676]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.6045389, 1.102212, 0.6343932)
+
+[node name="左后板沉窝 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="83" unique_id=323204422]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.22597027, 0.8918729, 0.6378727)
+
+[node name="左顶甲沉窝 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="84" unique_id=1488073622]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, -0.30368757, 1.5357287, 0.4549818)
+
+[node name="左顶甲沉窝 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="85" unique_id=1132657808]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.51578474, 1.53599, 0.18880987)
+
+[node name="暖灰色根部套圈" parent="Ship/Starboard_Base/DefaultPointDefense" index="87" unique_id=1877905325]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.88439417, 1.1320994, -0.18798351)
+
+[node name="端部表面细圈 0" parent="Ship/Starboard_Base/DefaultPointDefense" index="88" unique_id=1195147773]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.84390306, 1.129205, -0.17937684)
+
+[node name="端部表面细圈 1" parent="Ship/Starboard_Base/DefaultPointDefense" index="89" unique_id=1222599414]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.920012, 1.1346457, -0.19555426)
+
+[node name="端部表面细圈 2" parent="Ship/Starboard_Base/DefaultPointDefense" index="90" unique_id=1059083640]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.9375739, 1.135901, -0.19928718)
+
+[node name="端部表面细圈 3" parent="Ship/Starboard_Base/DefaultPointDefense" index="91" unique_id=2086155862]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 1.637198, 1.1859167, -0.34799695)
+
+[node name="颈部暗色衬环" parent="Ship/Starboard_Base/DefaultPointDefense" index="92" unique_id=1350907013]
+transform = Transform3D(-0.20791139, -0.06823213, 0.975765, 1.05329345e-08, 0.9975641, 0.06975647, -0.9781477, 0.014503175, -0.20740493, 0.8024316, 1.12624, -0.17056179)
+
+[node name="point_defense_Yaw" type="Node3D" parent="Ship/Starboard_Base/DefaultPointDefense" index="93" unique_id=1989165983]
+transform = Transform3D(0.20791154, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791154, 0, 0.28, 0)
+
+[node name="point_defense_Pitch" type="Node3D" parent="Ship/Starboard_Base/DefaultPointDefense/point_defense_Yaw" index="0" unique_id=1810407724]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0, 0.745, -0.032)
+
+[node name="point_defense_Muzzle" type="Marker3D" parent="Ship/Starboard_Base/DefaultPointDefense/point_defense_Yaw/point_defense_Pitch" index="0" unique_id=734179371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046000004, -1.7470001)
+
+[node name="Starboard_Base_001" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="58" unique_id=1730600178]
+visible = false
+
+[node name="Starboard_Open_Sponson" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="59" unique_id=640547031]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Starboard_Open_Sponson_001" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="60" unique_id=1356739818]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="Starboard_Shoulder" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="61" unique_id=169712326]
+layers = 0
+metadata/legacy_cabin = true
+
+[node name="PlayerExterior" parent="Ship" parent_id_path=PackedInt32Array(683883084) index="63" unique_id=89684784 groups=["authored_exterior"] instance=ExtResource("fitted")]
+
+[node name="PlayerCamera" parent="." index="1" unique_id=1338370122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.53, -1.53)
+cull_mask = 917503
 
 [node name="WeaponCooldown" type="ProgressBar" parent="Overlay" parent_id_path=PackedInt32Array(1653048620) index="2" unique_id=2034061082]
 visible = false
@@ -42,3 +1285,13 @@ theme_override_styles/fill = SubResource("CooldownFill")
 max_value = 1.0
 step = 0.0
 show_percentage = false
+
+[node name="BridgeInterior" parent="." index="9" unique_id=1753824201 instance=ExtResource("cabin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[editable path="Ship"]
+[editable path="Ship/Dorsal_Base/DefaultPointDefense"]
+[editable path="Ship/Main_Base/BowArt"]
+[editable path="Ship/Port_Base/DefaultPointDefense"]
+[editable path="Ship/Starboard_Base/DefaultPointDefense"]
+[editable path="BridgeInterior"]

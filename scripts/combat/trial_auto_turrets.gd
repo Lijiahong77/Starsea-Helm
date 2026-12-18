@@ -115,6 +115,9 @@ func _fire_at(key: String, target: Node3D) -> bool:
 			return false
 		yaw_node.rotation.y = angles.yaw
 		pitch_node.rotation.x = angles.pitch
+	return _launch_standard(key,muzzle)
+
+func _launch_standard(key: String, muzzle: Node3D) -> bool:
 	var shot := PROJECTILE.new()
 	shot.direction = muzzle.global_basis.y.normalized()
 	shot.speed = trial.trial_auto_projectile_speed

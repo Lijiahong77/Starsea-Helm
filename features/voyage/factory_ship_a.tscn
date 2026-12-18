@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art_v01/models/player_hull.glb" id="hull"]
+[ext_resource type="PackedScene" path="res://art_v01/models/player_bow_visual.glb" id="bow"]
+[ext_resource type="PackedScene" path="res://art_v01/models/player_top_visual.glb" id="top"]
+
+[node name="FactoryShipA" type="Node3D"]
+
+[node name="Hull" parent="." instance=ExtResource("hull")]
+
+[node name="BowDisplay" parent="." instance=ExtResource("bow")]
+position = Vector3(0,1.210,-4.520)
+
+[node name="PortTopDisplay" parent="." instance=ExtResource("top")]
+position = Vector3(-0.880,2.875,3.930)
+
+[node name="StarboardTopDisplay" parent="." instance=ExtResource("top")]
+position = Vector3(0.880,2.875,3.930)

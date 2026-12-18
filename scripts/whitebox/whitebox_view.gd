@@ -203,9 +203,13 @@ func _setup_trial_battle() -> void:
 	_battle_result.set_anchors_preset(Control.PRESET_CENTER)
 	_battle_result.offset_left = -260.0
 	_battle_result.offset_right = 260.0
-	_battle_result.offset_top = -100.0
+	# Keep the recap above the instrument shelf; it is read, not clicked.
+	_battle_result.offset_top = -270.0
+	_battle_result.offset_bottom = -40.0
 	_battle_result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_battle_result.add_theme_font_size_override("font_size", 32)
+	_battle_result.add_theme_font_size_override("font_size", 29)
+	# Up to seven lost mounts produce six lines; this keeps descenders off the next row.
+	_battle_result.add_theme_constant_override("line_spacing", 6)
 	_battle_result.add_theme_constant_override("outline_size", 5)
 	$Overlay.add_child(_battle_result)
 	_update_battle_status()
